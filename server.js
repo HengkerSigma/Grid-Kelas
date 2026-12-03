@@ -1329,10 +1329,20 @@ const server = http.createServer(async (req, res) => {
       const session=await getSession(req);if(!session)return fail(res,401,'unauthenticated','Silakan masuk kembali.');
       const base=must(await supabase.from('mentari_activities').select('id,course_code,meeting_number,section_code,activity_type,title,forum_id,data_complete,captured_at,roster_count,participated_count,not_started_count,unknown_count,updated_at').eq('semester','20261').order('course_code').order('meeting_number'));
       const ids=(base.data||[]).map(x=>x.id);if(!ids.length)return json(res,200,{activities:[]});
-      let query=supabase.from('mentari_activity_participants').select('activity_id,account_key,nim,status,reply_count,attempt_status');
-      query=session.admin?query.in('activity_id',ids):query.eq('account_key','akun/'+pad(session.no)).in('activity_id',ids);
-      const rows=must(await query),byActivity=new Map();
-      for(const row of(rows.data||[])){const list=byActivity.get(row.activity_id)||[];list.push({account_no:Number(String(row.account_key).slice(5)),nim:session.admin?row.nim:undefined,status:row.status,reply_count:row.reply_count,attempt_status:row.attempt_status});byActivity.set(row.activity_id,list);}
+      // Supabase/PostgREST may cap a response at 1,000 rows. Activity
+      // summaries cover every activity, so page participant rows as well;
+      // otherwise later activities appear to have no participant detail.
+      const participantRows=[];
+      for(let offset=0;;offset+=500){
+        let query=supabase.from('mentari_activity_participants').select('activity_id,account_key,nim,status,reply_count,attempt_status');
+        query=session.admin?query.in('activity_id',ids):query.eq('account_key','akun/'+pad(session.no)).in('activity_id',ids);
+        const page=must(await query.order('activity_id',{ascending:true}).order('account_key',{ascending:true}).range(offset,offset+499));
+        const rows=page.data||[];
+        participantRows.push(...rows);
+        if(rows.length<500)break;
+      }
+      const byActivity=new Map();
+      for(const row of participantRows){const list=byActivity.get(row.activity_id)||[];list.push({account_no:Number(String(row.account_key).slice(5)),nim:session.admin?row.nim:undefined,status:row.status,reply_count:row.reply_count,attempt_status:row.attempt_status});byActivity.set(row.activity_id,list);}
       return json(res,200,{activities:(base.data||[]).map(x=>Object.assign({},x,{participants:byActivity.get(x.id)||[]}))});
     }
 
