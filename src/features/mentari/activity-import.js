@@ -1,6 +1,6 @@
 'use strict';
 const COURSE_MAP=Object.freeze({'26FTK0011':'KAL','26FTK0021':'FIS','26PAM0007':'WRG','26PAM0008':'IND','26PAM0010':'ENG','26TEL0001':'PRG','26TEL0002':'ALJ','26TEL0003':'ELE','26TEL0004':'KIM'});
-const TYPES=new Set(['PRE_TEST','POST_TEST','FORUM','QUESTIONNAIRE']),STATUSES=new Set(['participated','not_started','unknown']),NIM_RE=/^[0-9]{6,20}$/;
+const TYPES=new Set(['PRE_TEST','POST_TEST','FORUM']),STATUSES=new Set(['participated','not_started','unknown']),NIM_RE=/^[0-9]{6,20}$/;
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),str=v=>typeof v==='string'?v.trim():'';
 function mapCourse(v){const m=/-(26(?:FTK|PAM|TEL)[0-9]{4})$/.exec(str(v));return m?COURSE_MAP[m[1]]||null:null;}
 function normalizeImport(payload,accountIndex,now=Date.now()){
@@ -37,7 +37,6 @@ function normalizeImport(payload,accountIndex,now=Date.now()){
    const counts={participated:participants.filter(x=>x.status==='participated').length,not_started:participants.filter(x=>x.status==='not_started').length,unknown:participants.filter(x=>x.status==='unknown').length};
    for(const key of Object.keys(counts)){const k=key==='not_started'?'notStartedCount':key+'Count';if(Number(activity[k])!==counts[key])errors.push({code:'E_STATUS_COUNT_MISMATCH',activity:id});}
    if(type==='FORUM'&&activity.dataComplete!==true)warnings.push({code:'W_FORUM_UNVERIFIED',activity:id});
-   if(type==='QUESTIONNAIRE'&&activity.participationStatus==='not_supported')warnings.push({code:'W_QUESTIONNAIRE_UNSUPPORTED',activity:id});
    activities.push({external_activity_id:id,course_code:mapped,meeting_number:meeting,section_code:section,activity_type:type,title:str(activity.title).slice(0,160),forum_id:str(activity.forumId)||null,data_complete:activity.dataComplete===true,captured_at:sync.capturedAt||null,roster_count:32,participated_count:counts.participated,not_started_count:counts.not_started,unknown_count:counts.unknown,participants});
   }
  }
