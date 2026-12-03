@@ -4,8 +4,7 @@ const forumParser = require('./forum-parser.js');
 const TYPES = Object.freeze({
   PRE_TEST: 'PRE_TEST',
   POST_TEST: 'POST_TEST',
-  FORUM: 'FORUM',
-  QUESTIONNAIRE: 'QUESTIONNAIRE'
+  FORUM: 'FORUM'
 });
 const STATUS = Object.freeze({
   PARTICIPATED: 'participated',
@@ -24,7 +23,6 @@ function classify(item) {
   const source = record(item) || {};
   const template = text(source.kode_template).toUpperCase();
   if (template === 'FORUM' || text(source.tipe).toUpperCase() === 'FORUM') return TYPES.FORUM;
-  if (template === 'QUESIONER' || template === 'QUESTIONNAIRE' || ['QUESIONER', 'QUESTIONNAIRE'].includes(text(source.tipe).toUpperCase())) return TYPES.QUESTIONNAIRE;
   const kind = text(source.tipe).toUpperCase();
   if (template === 'PRE_TEST' || (kind === 'QUIZ' && /pre[\s-]*test/.test(text(source.judul || source.title || source.nama).toLowerCase()))) return TYPES.PRE_TEST;
   if (template === 'POST_TEST' || (kind === 'QUIZ' && /post[\s-]*test/.test(text(source.judul || source.title || source.nama).toLowerCase()))) return TYPES.POST_TEST;
