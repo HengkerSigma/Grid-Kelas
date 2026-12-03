@@ -1043,7 +1043,7 @@ async function loadMentariHub(force){
     const response=await fetch('/api/mentari/activities',{credentials:'same-origin',headers:{'X-Requested-With':'gk'}});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.message||data.error||'Aktivitas Mentari tidak dapat dimuat.');
-    MENTARI_HUB_DATA=Array.isArray(data.activities)?data.activities:[];
+    MENTARI_HUB_DATA=Array.isArray(data.activities)?data.activities.filter(a=>['PRE_TEST','POST_TEST','FORUM'].includes(String(a.activity_type||'').toUpperCase())):[];
   }catch(error){MENTARI_HUB_ERROR=error&&error.message||'Aktivitas Mentari tidak dapat dimuat.';}
   finally{MENTARI_HUB_LOADING=false;if(D&&D.kind==='pit')renderDialog(true);}
 }
@@ -1056,7 +1056,7 @@ function mentariHubHtml(){
   const groups=new Map();
   items.forEach(a=>{const key=String(a.course_code||'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);});
   const labels={participated:'Sudah berpartisipasi',not_started:'Belum mulai',unknown:'Belum teridentifikasi'};
-  const types={PRETEST:'Pre-test',PRE_TEST:'Pre-test',FORUM:'Forum Diskusi',POSTTEST:'Post-test',POST_TEST:'Post-test',QUESTIONNAIRE:'Kuesioner',KUESIONER:'Kuesioner'};
+  const types={PRETEST:'Pre-test',PRE_TEST:'Pre-test',FORUM:'Forum Diskusi',POSTTEST:'Post-test',POST_TEST:'Post-test'};
   for(const [course,activities] of groups){
     const byMeeting=new Map();
     activities.forEach(a=>{const n=Number(a.meeting_number)||0;if(!byMeeting.has(n))byMeeting.set(n,[]);byMeeting.get(n).push(a);});
