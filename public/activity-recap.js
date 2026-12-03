@@ -31,8 +31,8 @@ function renderDetail(){
   let detail='';
   if(me.admin){
    const byNo=new Map(rows.map(x=>[Number(x.account_no),x]));
-   const tableRows=Array.from({length:32},(_,i)=>{const no=i+1,x=byNo.get(no),status=x&&labels[x.status]?x.status:'unknown';return '<tr><td>'+no+'</td><td>'+esc(labels[status])+'</td><td>'+esc(x?x.reply_count||0:0)+'</td></tr>';}).join('');
-   detail='<div class="ma-table-wrap"><table class="ma-table"><thead><tr><th>No. Absen</th><th>Status</th><th>Balasan</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>'+(rows.length!==32?'<p class="ma-muted ma-note">Detail peserta dari server baru tersedia '+esc(rows.length)+'/32 baris. Baris yang tidak tersedia ditandai Belum teridentifikasi.</p>':'');
+   const tableRows=Array.from({length:32},(_,i)=>{const no=i+1,x=byNo.get(no),status=x&&labels[x.status]?x.status:'unknown';return '<tr><td>'+no+'</td><td>'+esc(x&&x.student_name||('Mahasiswa '+no))+'</td><td>'+esc(labels[status])+'</td><td>'+esc(x?x.reply_count||0:0)+'</td></tr>';}).join('');
+   detail='<div class="ma-table-wrap"><table class="ma-table"><thead><tr><th>No. Absen</th><th>Nama Mahasiswa</th><th>Status</th><th>Balasan</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>'+(rows.length!==32?'<p class="ma-muted ma-note">Detail peserta dari server baru tersedia '+esc(rows.length)+'/32 baris. Baris yang tidak tersedia ditandai Belum teridentifikasi.</p>':'');
   }else if(mine){
    detail='<div class="ma-table-wrap"><table class="ma-table"><thead><tr><th>Data</th><th>Status</th><th>Balasan</th></tr></thead><tbody><tr><td>Status kamu</td><td>'+esc(labels[mine.status]||mine.status)+'</td><td>'+esc(mine.reply_count||0)+'</td></tr></tbody></table></div>';
   }else detail='<p class="ma-muted">Status kamu belum tersedia pada snapshot ini.</p>';

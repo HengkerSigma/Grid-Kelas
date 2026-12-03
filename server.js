@@ -1343,7 +1343,18 @@ const server = http.createServer(async (req, res) => {
       }
       const byActivity=new Map();
       for(const row of participantRows){const list=byActivity.get(row.activity_id)||[];list.push({account_no:Number(String(row.account_key).slice(5)),nim:session.admin?row.nim:undefined,status:row.status,reply_count:row.reply_count,attempt_status:row.attempt_status});byActivity.set(row.activity_id,list);}
-      return json(res,200,{activities:(base.data||[]).map(x=>Object.assign({},x,{participants:byActivity.get(x.id)||[]}))});
+      let studentNames=new Map();
+      if(session.admin){
+        const students=await listCol('students');
+        for(const row of students){
+          const no=Number(String(row.key).slice('students/'.length));
+          if(Number.isInteger(no)&&no>=1&&no<=32){
+            const data=row.data||{};
+            studentNames.set(no,((String(data.depan||'')+' '+String(data.belakang||'')).trim())||('Mahasiswa '+no));
+          }
+        }
+      }
+      return json(res,200,{activities:(base.data||[]).map(x=>Object.assign({},x,{participants:(byActivity.get(x.id)||[]).map(p=>session.admin?Object.assign({},p,{student_name:studentNames.get(p.account_no)||('Mahasiswa '+p.account_no)}):p)}))});
     }
 
     if (pathname === '/api/mentari/grades/mine' && method === 'GET') {
