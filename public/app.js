@@ -1035,6 +1035,46 @@ function dlgHead(kind,title,sub,col){
   return '<div class="dh" style="--tc:'+col+'"><button type="button" class="x" data-act="close" aria-label="Tutup">&times;</button><div class="dk">'+kind+'</div><h2 id="dtitle">'+title+'</h2>'+(sub?'<p class="jadwal">'+sub+'</p>':'')+'</div>';
 }
 const hasilBtn=t=>'<button type="button" class="btn sm" data-act="open-hasil" data-id="'+esc(t.id)+'">Lihat hasil</button>';
+let MENTARI_HUB_DATA=null,MENTARI_HUB_LOADING=false,MENTARI_HUB_ERROR='';
+async function loadMentariHub(force){
+  if(MENTARI_HUB_LOADING||(!force&&MENTARI_HUB_DATA))return;
+  MENTARI_HUB_LOADING=true;MENTARI_HUB_ERROR='';
+  try{
+    const response=await fetch('/api/mentari/activities',{credentials:'same-origin',headers:{'X-Requested-With':'gk'}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||data.error||'Aktivitas Mentari tidak dapat dimuat.');
+    MENTARI_HUB_DATA=Array.isArray(data.activities)?data.activities:[];
+  }catch(error){MENTARI_HUB_ERROR=error&&error.message||'Aktivitas Mentari tidak dapat dimuat.';}
+  finally{MENTARI_HUB_LOADING=false;if(D&&D.kind==='pit')renderDialog(true);}
+}
+function mentariHubHtml(){
+  let html='<section class="ma-hub-section"><div class="ma-hub-head"><div><h3>Aktivitas Mentari</h3><p class="s">Rekap baca-saja dari Collector Mentari · tidak mengubah tugas manual.</p></div><button type="button" class="btn sm" data-act="mentari-hub-refresh">Perbarui</button></div>';
+  if(MENTARI_HUB_LOADING&&!MENTARI_HUB_DATA)return html+'<p class="empty">Memuat aktivitas Mentari…</p></section>';
+  if(MENTARI_HUB_ERROR&&!MENTARI_HUB_DATA)return html+'<p class="empty">'+esc(MENTARI_HUB_ERROR)+'</p></section>';
+  const items=Array.isArray(MENTARI_HUB_DATA)?MENTARI_HUB_DATA:[];
+  if(!items.length)return html+'<p class="empty">Belum ada aktivitas Mentari yang disinkronkan.</p></section>';
+  const groups=new Map();
+  items.forEach(a=>{const key=String(a.course_code||'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);});
+  const labels={participated:'Sudah berpartisipasi',not_started:'Belum mulai',unknown:'Belum teridentifikasi'};
+  const types={PRETEST:'Pre-test',PRE_TEST:'Pre-test',FORUM:'Forum Diskusi',POSTTEST:'Post-test',POST_TEST:'Post-test',QUESTIONNAIRE:'Kuesioner',KUESIONER:'Kuesioner'};
+  for(const [course,activities] of groups){
+    const byMeeting=new Map();
+    activities.forEach(a=>{const n=Number(a.meeting_number)||0;if(!byMeeting.has(n))byMeeting.set(n,[]);byMeeting.get(n).push(a);});
+    html+='<details class="ma-hub-course"><summary><b>'+esc(cname(course))+'</b><span class="s">'+esc(course)+' · '+activities.length+' aktivitas</span></summary>';
+    for(const [meeting,rows] of Array.from(byMeeting.entries()).sort((x,y)=>x[0]-y[0])){
+      html+='<div class="ma-hub-meeting"><h4>Pertemuan '+meeting+'</h4><ul class="plist">';
+      rows.forEach(a=>{
+        const mine=(a.participants||[]).find(p=>Number(p.account_no)===Number(ME));
+        const status=mine&&labels[mine.status]?labels[mine.status]:'Belum teridentifikasi';
+        const type=types[String(a.activity_type||'').toUpperCase()]||String(a.activity_type||'Aktivitas').replace(/_/g,' ');
+        html+='<li class="pit-it"><span class="pck" aria-hidden="true">•</span><div><b>'+esc(a.title||type)+'</b><span class="s">'+esc(type)+' · '+esc(status)+'</span></div><span class="s">'+(a.data_complete?'Data lengkap':'Snapshot belum lengkap')+'</span></li>';
+      });
+      html+='</ul></div>';
+    }
+    html+='</details>';
+  }
+  return html+'</section>';
+}
 function pitDlg(){
   if(!ME)return '<div class="db"><button type="button" class="btn" data-act="close">Tutup</button><p class="empty">Masuk dulu untuk membuka Hub Tugas.</p></div>';
   const tab=D.taskTab==='group'?'group':'individual';
@@ -1065,6 +1105,7 @@ function pitDlg(){
     }else h+='<p class="empty">Tidak ada tugas Constructor yang sedang menunggu pengumpulan.</p>';
     h+='<h3 class="ph3 hub-history-heading" style="margin-top:16px"><button type="button" class="hub-history-link" data-act="constructor-standings-open">Lihat Klasemen <span aria-hidden="true">→</span></button></h3>';
   }
+  h+=mentariHubHtml();
   return h+'</div>';
 }
 /* ---------- Hasil tugas: podium + time tower ---------- */
@@ -2960,7 +3001,8 @@ document.addEventListener('click',async e=>{
     }
     case 'open-course-tasks':{if(!S.co[d.k]){toast('Mata kuliah tidak ditemukan.');break;}openD('course',d.k,'tugas');break;}
     case 'open-student':openD('student',+d.no);loadHasil(true);break;
-    case 'open-pit':openD('pit');loadHasil(true);break;
+    case 'open-pit':openD('pit');loadHasil(true);loadMentariHub();break;
+    case 'mentari-hub-refresh':loadMentariHub(true);break;
     case 'hub-task-tab':D.taskTab=d.tab==='group'?'group':'individual';renderDialog(true);break;
     case 'pit-history-toggle':D.historyOpen=!D.historyOpen;renderDialog(true);break;
     case 'open-sektor':openD('sektor');break;
