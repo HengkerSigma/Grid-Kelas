@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This module is the read-only normalization layer for activity participation, separate from grade import. It discovers the four activity families used by the class: Pre-test, Forum Diskusi, Post-test, and the final Kuesioner. It deliberately excludes `ASSIGNMENT` because the observed class workflow does not use a separate assignment activity.
+This module is the read-only normalization layer for activity participation, separate from grade import. It discovers only three activity families used by the class: Pre-test, Forum Diskusi, and Post-test. Kuesioner and `ASSIGNMENT` are deliberately excluded from collection and synchronization.
 
 ## Input
 
@@ -16,7 +16,7 @@ This module is the read-only normalization layer for activity participation, sep
 - A roster student with fewer than two replies is `not_started` when a forum response was captured. This interpretation was cross-checked against the Mentari page across multiple forums.
 - A forum that has not been captured remains `unknown`.
 - Lecturer posts and replies from other topics are excluded.
-- Pre-test/Post-test and Kuesioner are discovered as activity metadata, but this module does not infer their participation from the forum endpoint. Quiz participation remains in the existing grade/quiz pipeline; Kuesioner participation remains unsupported until its endpoint is verified.
+- Pre-test/Post-test participation uses the existing grade/quiz pipeline. This module does not infer quiz participation from the forum endpoint.
 
 ## Privacy and boundaries
 

@@ -1327,7 +1327,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/mentari/activities' && method === 'GET') {
       const session=await getSession(req);if(!session)return fail(res,401,'unauthenticated','Silakan masuk kembali.');
-      const base=must(await supabase.from('mentari_activities').select('id,course_code,meeting_number,section_code,activity_type,title,forum_id,data_complete,captured_at,roster_count,participated_count,not_started_count,unknown_count,updated_at').eq('semester','20261').order('course_code').order('meeting_number'));
+      const base=must(await supabase.from('mentari_activities').select('id,course_code,meeting_number,section_code,activity_type,title,forum_id,data_complete,captured_at,roster_count,participated_count,not_started_count,unknown_count,updated_at').eq('semester','20261').in('activity_type',['PRE_TEST','POST_TEST','FORUM']).order('course_code').order('meeting_number'));
       const ids=(base.data||[]).map(x=>x.id);if(!ids.length)return json(res,200,{activities:[]});
       // Supabase/PostgREST may cap a response at 1,000 rows. Activity
       // summaries cover every activity, so page participant rows as well;

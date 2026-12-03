@@ -81,12 +81,12 @@ test('collects course metadata from the real Mentari array-shaped user-course re
   const meta=c.collectCourseMetadata(payload);
   assert.equal(meta.kode_course,payload.kode_course);
   assert.deepEqual(meta.rosterNims,['261090100226']);
-  assert.deepEqual(meta.activities.map(x=>x.type),['PRE_TEST','FORUM','POST_TEST','QUESTIONNAIRE']);
+  assert.deepEqual(meta.activities.map(x=>x.type),['PRE_TEST','FORUM','POST_TEST']);
   assert.equal(JSON.stringify(meta).includes('Private'),false);
   assert.equal(JSON.stringify(meta).includes('private@example.test'),false);
   const exported=c.buildExport([],[],[meta],[]);
   assert.equal(exported.activity_sync.courses.length,1);
-  assert.equal(exported.activity_sync.courses[0].activityCount,4);
+  assert.equal(exported.activity_sync.courses[0].activityCount,3);
 });
 
 test('recognizes legacy QUIZ metadata titled Pretest/Posttest and matches participant response IDs to activity metadata',()=>{

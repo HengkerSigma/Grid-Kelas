@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Grid Kelas - Mentari Collector v2
 // @namespace    https://www.1else3.my.id/
-// @version      2.3.7
-// @description  Tangkap metadata aktivitas, rekap forum, dan snapshot kuis Mentari.
+// @version      2.3.8
+// @description  Tangkap Pre-test, Forum Diskusi, Post-test, dan snapshot kuis Mentari.
 // @match        https://mentari.unpam.ac.id/*
 // @match        https://www.1else3.my.id/*
 // @run-at       document-start
@@ -68,7 +68,6 @@ function collectCourseMetadata(payload,courseCodeHint){
    const template=str(item.kode_template).toUpperCase(),kind=str(item.tipe).toUpperCase(),title=str(item.judul||item.title||item.nama),normalized=title.toLowerCase();
    let type=null;
    if(template==='FORUM'||kind==='FORUM')type='FORUM';
-   else if(template==='QUESIONER'||template==='QUESTIONNAIRE'||kind==='QUESIONER'||kind==='QUESTIONNAIRE')type='QUESTIONNAIRE';
    else if(template==='PRE_TEST'||((template==='QUIZ'||kind==='QUIZ')&&/pre[\s-]*test/.test(normalized)))type='PRE_TEST';
    else if(template==='POST_TEST'||((template==='QUIZ'||kind==='QUIZ')&&/post[\s-]*test/.test(normalized)))type='POST_TEST';
    const activityId=str(item.id);if(!type||!activityId)continue;
@@ -110,7 +109,7 @@ function normalizeForumCapture(payload){
 function buildActivitySyncPreview(courseMetas,forumSnapshots,quizActivities,quizResults){
  const snapshots=Array.isArray(forumSnapshots)?forumSnapshots:[],quizMeta=Array.isArray(quizActivities)?quizActivities:[],quizRows=Array.isArray(quizResults)?quizResults:[];
  return {schemaVersion:'1.0',capturedAt:new Date().toISOString(),courses:(Array.isArray(courseMetas)?courseMetas:[]).map(meta=>{
-  const roster=Array.isArray(meta.rosterNims)?meta.rosterNims:[],activities=(Array.isArray(meta.activities)?meta.activities:[]).map(activity=>{
+  const roster=Array.isArray(meta.rosterNims)?meta.rosterNims:[],activities=(Array.isArray(meta.activities)?meta.activities:[]).filter(activity=>activity&&['PRE_TEST','POST_TEST','FORUM'].includes(activity.type)).map(activity=>{
    if(activity.type==='PRE_TEST'||activity.type==='POST_TEST'){
     const saved=quizMeta.find(item=>item&&item.kode_course===meta.kode_course&&item.kode_section===activity.sectionCode&&item.quiz_type===activity.type&&(item.activity_id===activity.activityId||item.quiz_uuid===activity.activityId));
     const rows=saved?quizRows.filter(row=>row&&row.quiz_uuid===saved.quiz_uuid):[],byNim=new Map(rows.map(row=>[row.nim,row]));
