@@ -23,12 +23,13 @@ function post(id, nim, parent) {
 }
 const topic = { id: 'forum-root', id_trx_course_sub_section: 'forum-1' };
 
-test('discovers the four requested Mentari activity families and excludes assignments', () => {
+test('discovers only Pre-test, Forum Diskusi, and Post-test; excludes questionnaire and assignments', () => {
   const activities = sync.collectActivities(course);
   assert.deepEqual(activities.map(item => item.type), [
-    sync.TYPES.PRE_TEST, sync.TYPES.FORUM, sync.TYPES.POST_TEST, sync.TYPES.QUESTIONNAIRE
+    sync.TYPES.PRE_TEST, sync.TYPES.FORUM, sync.TYPES.POST_TEST
   ]);
-  assert.equal(activities.length, 4);
+  assert.equal(activities.length, 3);
+  assert.equal(sync.classify({ kode_template: 'QUESIONER', judul: 'Kuesioner Akhir' }), null);
 });
 
 test('incomplete forum snapshot preserves unknown status for absent roster members', () => {
@@ -50,11 +51,10 @@ test('only an explicitly complete forum snapshot can mark absent students not st
   assert.equal(forum.unknownCount, 0);
 });
 
-test('questionnaire is discovered but participation is explicitly unsupported', () => {
+test('questionnaire metadata is ignored instead of entering the activity preview', () => {
   const preview = sync.buildActivityPreview(course, []);
-  const questionnaire = preview.activities.find(item => item.type === sync.TYPES.QUESTIONNAIRE);
-  assert.equal(questionnaire.participationStatus, sync.STATUS.NOT_SUPPORTED);
-  assert.equal(questionnaire.unknownCount, 3);
+  assert.equal(preview.activities.length, 3);
+  assert.equal(preview.activities.some(item => /kuesioner/i.test(item.title)), false);
 });
 
 test('preview never copies student names, contact fields, or raw discussion content', () => {
@@ -98,7 +98,7 @@ test('discovers activities from the array-shaped Mentari user-course payload', (
   };
   const activities = sync.collectActivities(payload);
   assert.deepEqual(activities.map(item => item.type), [
-    sync.TYPES.PRE_TEST, sync.TYPES.FORUM, sync.TYPES.POST_TEST, sync.TYPES.QUESTIONNAIRE
+    sync.TYPES.PRE_TEST, sync.TYPES.FORUM, sync.TYPES.POST_TEST
   ]);
   assert.equal(activities.every(item => item.sectionCode === 'PERTEMUAN_1'), true);
 });
