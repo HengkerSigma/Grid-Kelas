@@ -62,6 +62,8 @@ const STATIC = {
   '/file-utils.js': ['src/core/file-utils.js', 'text/javascript; charset=utf-8'],
   '/greeting-utils.js': ['src/core/greeting-utils.js', 'text/javascript; charset=utf-8'],
   '/activity-model.js': ['src/features/courses/activity-model.js', 'text/javascript; charset=utf-8'],
+  '/grand-prix-intro.css': ['public/grand-prix-intro.css', 'text/css; charset=utf-8'],
+  '/grand-prix-intro.js': ['public/grand-prix-intro.js', 'text/javascript; charset=utf-8'],
   '/grade-recap.js': ['public/grade-recap.js', 'text/javascript; charset=utf-8'],
   '/activity-recap.js': ['public/activity-recap.js', 'text/javascript; charset=utf-8'],
   '/og-image-v2-32.png': ['public/og-image-v2-32.png', 'image/png'],
