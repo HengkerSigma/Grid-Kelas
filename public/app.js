@@ -225,8 +225,9 @@ function fb(no){return isAd(no)?'<span class="fbadge" title="Admin">'+FLAG+'</sp
 function focusOwnStrip(behavior){
   const r=$('rail'),own=r&&r.querySelector('.rs.me-highlight');
   if(!r||!own||!r.clientWidth)return false;
-  const railRect=r.getBoundingClientRect(),ownRect=own.getBoundingClientRect();
-  const target=r.scrollLeft+ownRect.left-railRect.left-(r.clientWidth-own.offsetWidth)/2;
+  // Gunakan koordinat layout, bukan getBoundingClientRect(), agar transform scale
+  // pada kartu yang sedang fokus tidak menggeser perhitungan titik tengah.
+  const target=own.offsetLeft+own.offsetWidth/2-r.clientWidth/2;
   const max=Math.max(0,r.scrollWidth-r.clientWidth);
   r.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:behavior||'auto'});
   return true;
