@@ -6,7 +6,7 @@
   if(!overlay||!lockup||!headerBrand)return;
 
   var seen=false;
-  try{seen=sessionStorage.getItem('gpi-seen')==='1';}catch(e){}
+  try{seen=sessionStorage.getItem('gpi-seen-v2')==='1';}catch(e){}
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(seen||reduced){
     overlay.remove();
@@ -14,7 +14,8 @@
   }
 
   document.body.classList.add('gpi-running');
-  try{sessionStorage.setItem('gpi-seen','1');}catch(e){}
+  overlay.style.display='grid';
+  try{sessionStorage.setItem('gpi-seen-v2','1');}catch(e){}
 
   function wait(ms){return new Promise(function(resolve){window.setTimeout(resolve,ms);});}
   function finish(){
@@ -38,7 +39,7 @@
     var dy=(to.top+to.height/2)-(from.top+from.height/2);
     var sx=to.width/from.width;
     var sy=to.height/from.height;
-    if(typeof lockup.animate!=='function'){finish();return;}
+    if(typeof lockup.animate!=='function'||typeof overlay.animate!=='function'){finish();return;}
     var animation=lockup.animate([
       {transform:'translate3d(0,0,0) scale(1,1)'},
       {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')'}
