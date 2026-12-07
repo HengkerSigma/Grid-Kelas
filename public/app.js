@@ -573,8 +573,11 @@ function renderHeader(){
     previewBtn.title=modeLabel;
     previewBtn.setAttribute('aria-pressed',String(studentPreviewMode));
   }
-  lb.textContent=ME?'':'Masuk / Daftar';
-  lb.hidden=!!ME;
+  /* Header login button was removed; keep rendering safe when it is absent. */
+  if(lb){
+    lb.textContent=ME?'':'Masuk / Daftar';
+    lb.hidden=!!ME;
+  }
   chip.innerHTML=ME?photo('s'+PAD(ME)):SIL;
   chip.classList.toggle('adm',adm());
   chip.setAttribute('aria-label',ME?('Akun '+nameOf(ME)):'Masuk atau daftar');
