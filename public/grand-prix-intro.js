@@ -3,23 +3,29 @@
   var overlay=document.getElementById('grandPrixIntro');
   var lockup=document.getElementById('grandPrixLockup');
   var headerBrand=document.querySelector('.top .brand');
-  if(!overlay||!lockup||!headerBrand)return;
+  if(!overlay||!lockup||!headerBrand){
+    document.body.classList.remove('gpi-pending');
+    if(overlay)overlay.remove();
+    return;
+  }
 
   var seen=false;
   try{seen=sessionStorage.getItem('gpi-seen-v2')==='1';}catch(e){}
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(seen||reduced){
+    document.body.classList.remove('gpi-pending');
     overlay.remove();
     return;
   }
 
+  document.body.classList.remove('gpi-pending');
   document.body.classList.add('gpi-running');
   overlay.style.display='grid';
   try{sessionStorage.setItem('gpi-seen-v2','1');}catch(e){}
 
   function wait(ms){return new Promise(function(resolve){window.setTimeout(resolve,ms);});}
   function finish(){
-    document.body.classList.remove('gpi-running');
+    document.body.classList.remove('gpi-running','gpi-pending');
     overlay.classList.add('is-leaving');
     window.setTimeout(function(){overlay.remove();},520);
   }
@@ -27,7 +33,7 @@
   async function play(){
     await wait(180);
     overlay.classList.add('is-formed');
-    await wait(1750);
+    await wait(2200);
     overlay.classList.add('is-racing');
     await wait(520);
 

@@ -576,15 +576,6 @@ function renderHeader(){
   chip.innerHTML=ME?photo('s'+PAD(ME)):SIL;
   chip.classList.toggle('adm',adm());
   chip.setAttribute('aria-label',ME?('Akun '+nameOf(ME)):'Masuk atau daftar');
-  const greetingTitle=$('headerGreetingTitle'),greetingSubtitle=$('headerGreetingSubtitle');
-  if(ME){
-    const student=stu(ME),account=S.ak[PAD(ME)],greeting=greetingText(nicknameOf(student),account&&account.tanggalLahir);
-    if(greetingTitle)greetingTitle.textContent=greeting.title+(isAd(ME)?' 🏁':'');
-    if(greetingSubtitle)greetingSubtitle.textContent=greeting.subtitle;
-  }else{
-    if(greetingTitle)greetingTitle.textContent='Selamat datang di Grid Kelas';
-    if(greetingSubtitle)greetingSubtitle.textContent='Formula 1 ELSE3 · 01ELSE003';
-  }
   na.hidden=!adm();
   if(view==='pengelola'&&!adm())setView('beranda');
   document.querySelectorAll('.nl[data-view]').forEach(b=>{if(b.dataset.view===view)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});

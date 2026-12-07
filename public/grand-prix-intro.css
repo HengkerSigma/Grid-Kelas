@@ -56,3 +56,11 @@ body.gpi-running .brand{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .grand-prix-intro{display:none!important}
 }
+
+
+/* Keep the fixed bottom navigation hidden until the opening animation finishes. */
+body.gpi-pending .bottom-nav,
+body.gpi-running .bottom-nav{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
