@@ -72,6 +72,7 @@ const PRESENCE_SESSION_ID=makePresenceSessionId();
 
 const dlg=$('dlg'),box=$('dbox');
 let studentPreviewMode=false;
+window.addEventListener('gpi-student-login',()=>openLogin(null,true));
 const hasAdminRole=no=>!!(S.ak[PAD(no)]&&S.ak[PAD(no)].admin===true);
 const isMainAdmin=()=>Number(ME)===4;
 const isAd=no=>(Number(no)===4||hasAdminRole(no))&&!(studentPreviewMode&&Number(no)===4);
@@ -109,6 +110,7 @@ const photo=key=>{const m=S.md[key],src=m&&(m.url||m.data);return src&&((m.url&&
 const stu=n=>S.st[PAD(n)]||null;
 const nameOf=n=>{const s=stu(n);return s?((s.depan||'')+' '+(s.belakang||'')).trim():'Mahasiswa '+n;};
 const nicknameOf=s=>{if(!s)return'Mahasiswa';const code=String(s.kode||'').trim().toLocaleUpperCase();const full=((s.depan||'')+' '+(s.belakang||'')).trim();if(code.length===3){const word=full.split(/\s+/).find(part=>part.toLocaleUpperCase().includes(code));if(word)return word;}return String(s.depan||full||'Mahasiswa').trim();};
+function notifyIntroIdentity(){if(ME&&stu(ME))window.dispatchEvent(new CustomEvent('gpi-student-profile',{detail:{no:ME,name:nameOf(ME)}}));}
 const courseList=()=>Object.values(S.co).sort((a,b)=>(a.urut||0)-(b.urut||0));
 const dn=c=>Array.isArray(c.dosen)?(c.dosen[0]||''):(c.dosen||'');
 const isLocked=t=>{if(t&&t.closed===true)return true;const d=dayDiff(t&&t.tenggat);return d!==null&&d<0;};
@@ -2456,12 +2458,12 @@ function loginDlg(){
       '<div class="row2"><button type="button" class="btn pri" data-act="pw-change">Simpan password</button></div></div>';
   }else if(D.step==='form'){
     const no=D.no;
-    h+='<div class="row2"><button type="button" class="btn sm" data-act="login-back">&#8249; Pilih nama lain</button></div>'+
-      '<div class="shead"><div class="sbig" style="width:84px;height:84px">'+photo('s'+PAD(no))+fb(no)+'</div><div><div class="k" style="font-family:var(--f-disp);font-weight:700;font-size:.8rem;color:var(--accent);letter-spacing:.06em">NO. '+no+'</div><div style="font-family:var(--f-disp);font-weight:700;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere">'+esc(nameOf(no))+'</div></div></div>'+
-      '<div class="field"><label for="lg-nim">NIM</label><input id="lg-nim" type="text" inputmode="numeric" autocomplete="username" maxlength="20" value="'+esc(D.nim||'')+'"></div>'+
+    h+='<div class="row2"><button type="button" class="btn sm" data-act="'+(no?'login-back':'close')+'">'+(no?'&#8249; Pilih nama lain':'&#8249; Kembali')+'</button></div>'+
+      (no?'<div class="shead"><div class="sbig" style="width:84px;height:84px">'+photo('s'+PAD(no))+fb(no)+'</div><div><div class="k" style="font-family:var(--f-disp);font-weight:700;font-size:.8rem;color:var(--accent);letter-spacing:.06em">NO. '+no+'</div><div style="font-family:var(--f-disp);font-weight:700;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere">'+esc(nameOf(no))+'</div></div></div>':'<p class="s">Masukkan NIM dan password akun mahasiswa 1ELSE3.</p>')+
+      '<div class="field"><label for="lg-nim">NIM</label><input id="lg-nim" type="text" inputmode="numeric" autocomplete="username" maxlength="40" value="'+esc(D.nim||'')+'"></div>'+
       '<div class="field"><label for="lg-pw">Password</label>'+passwordInput('lg-pw','current-password')+'</div>'+
       (D.err?'<p class="empty" role="alert" style="color:var(--bad);font-weight:600">'+esc(D.err)+'</p>':'')+
-      '<div class="row2"><button type="button" class="btn pri" data-act="login-go">Masuk</button><button type="button" class="btn" data-act="pw-forgot" aria-expanded="'+!!D.forgot+'">Lupa password?</button></div>'+
+      '<div class="row2"><button type="button" class="btn pri" data-act="login-go">Masuk</button>'+(no?'<button type="button" class="btn" data-act="pw-forgot" aria-expanded="'+!!D.forgot+'">Lupa password?</button>':'')+'</div>'+
       '<p class="s" style="margin:0">Belum pernah mengganti password? Gunakan password bawaan dari pengelola.</p>';
     if(D.forgot)h+='<div class="tcard"><b>Lupa password</b><p>Pengelola dapat mereset password Anda ke password bawaan. Ajukan permintaan di bawah, lalu minta pengelola kelas untuk memprosesnya.</p>'+
       (D.sent?'<p class="chip done" style="width:max-content">Permintaan terkirim</p>':'<div class="row2"><button type="button" class="btn" data-act="pw-req">Ajukan reset password</button></div>')+'</div>';
@@ -2567,11 +2569,11 @@ async function upsertAkun(no,patch){
   try{await r.update(patch);}
   catch(e){await r.set(Object.assign({no:no,nim:'',admin:false,hash:null,salt:null,resetReq:null},patch));}
 }
-function openLogin(no){
-  D={kind:'login',key:null,step:no?'form':'pick',no:no||null,err:'',forgot:false,sent:false,nim:'',pending:{}};
+function openLogin(no,directForm){
+  D={kind:'login',key:null,step:(no||directForm)?'form':'pick',no:no||null,err:'',forgot:false,sent:false,nim:'',pending:{}};
   renderDialog(true);
   if(!dlg.open)dlg.showModal();
-  if(no)setTimeout(()=>{const el=$('lg-nim');if(el)el.focus();},60);
+  if(no||directForm)setTimeout(()=>{const el=$('lg-nim');if(el)el.focus();},60);
 }
 async function loginGo(){
   if(!D||D.kind!=='login'||D.step!=='form')return;
@@ -2584,13 +2586,14 @@ async function loginGo(){
   if(AUTH){
     try{
       const r=await AUTH.login(D.no,nim,pw);
-      fails=0;ME=r.no;loadSektor();dlg.close();setView('beranda',true);toast('Selamat datang, '+nameOf(r.no));refreshAll();setTimeout(startGridClassTour,650);
+      fails=0;ME=r.no;loadSektor();dlg.close();setView('beranda',true);toast('Selamat datang, '+nameOf(r.no));refreshAll();window.dispatchEvent(new CustomEvent('gpi-authenticated',{detail:{no:ME,name:nameOf(ME)}}));setTimeout(startGridClassTour,650);
     }catch(e){
       if(D){D.err=(e&&e.message)||'Tidak bisa masuk. Coba lagi.';renderDialog(true);const el=$('lg-pw');if(el)el.focus();}
     }
     return;
   }
   const no=D.no;let ok=false,msg='';
+  if(!Number.isInteger(no)){D.err='Login NIM tanpa nomor absen memerlukan koneksi server.';renderDialog(true);return;}
   try{
     const ac=(await db.doc('akun/'+PAD(no)).get()).data();
     if(!ac||!ac.nim)msg='Akun belum disiapkan. Hubungi pengelola.';
@@ -3666,21 +3669,21 @@ setInterval(()=>{const s=today()+'|'+courseList().filter(c=>inSession(c)).map(c=
   if(!db){
     dbState='none';
     try{const v=localStorage.getItem('gk_me');ME=v?(parseInt(v,10)||null):null;}catch(e){}
-    refreshAll();if(ME)setTimeout(startGridClassTour,1100);return;
+    window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();refreshAll();if(ME)setTimeout(startGridClassTour,1100);return;
   }
   dbState='ok';
   const onErr=err=>{console.error(err);dbState='err';refreshAll();};
   const sub=(path,key,onSnapshotError)=>db.collection(path).onSnapshot(snap=>{
     const o={};snap.docs.forEach(x=>{o[x.id]=x.data();});
     if(TOUR_DEMO_ACTIVE&&TOUR_DEMO_SNAPSHOT&&['tu','se','cs'].includes(key)){TOUR_DEMO_SNAPSHOT.live[key]=o;return;}
-    S[key]=o;if(key in loaded)loaded[key]=true;if(key==='se')loadSektor();if(key==='tu'&&D&&D.kind==='hasil')loadHasil();refreshAll();
+    S[key]=o;if(key in loaded)loaded[key]=true;if(key==='st')notifyIntroIdentity();if(key==='se')loadSektor();if(key==='tu'&&D&&D.kind==='hasil')loadHasil();refreshAll();
   },onSnapshotError||onErr);
   sub('students','st');sub('courses','co');sub('constructors','cs');sub('media','md');sub('sessions','se');sub('tugas','tu');sub('pengumuman','an');sub('akun','ak');sub('berkas','be');sub('classArchive','ca');sub('paddockClub','pc');sub('drives','dr');sub('platform','pl');sub('course_updates','cu');sub('greetingCooldown','gc');
   db.collection('presence').onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{o[x.id]=x.data();});S.pr=o;refreshAll();},()=>{});
   db.collection('greetings').onSnapshot(snap=>{const next={};snap.docs.forEach(x=>{const g=x.data();next[x.id]=g;if(!greetingSeenIds.has(x.id)){greetingSeenIds.add(x.id);receiveGreeting(x.id,g);}});S.gs=next;refreshAll();},()=>{});
   db.collection('birthdayGreetings').onSnapshot(snap=>{birthdayInboxMessages=snap.docs.map(x=>Object.assign({id:x.id},x.data())).filter(g=>Date.now()-Number(g.createdAt||0)<=86400000).sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));refreshAll();},()=>{});
   if(AUTH){
-    AUTH.me().then(m=>{ME=m&&m.no||null;if(ME){startPresence();loadSektor();refreshAll();setTimeout(startGridClassTour,1100);}else refreshAll();});
+    AUTH.me().then(m=>{ME=m&&m.no||null;window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();if(ME){startPresence();loadSektor();refreshAll();setTimeout(startGridClassTour,1100);}else refreshAll();});
   }else if(uid){
     db.doc('data/users/'+uid+'/profil').onSnapshot(s=>{
       const x=s.data();ME=x&&Number.isInteger(x.absen)?x.absen:null;if(ME)startPresence();refreshAll();if(ME)setTimeout(startGridClassTour,1100);
