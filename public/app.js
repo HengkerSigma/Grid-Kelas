@@ -225,8 +225,9 @@ function fb(no){return isAd(no)?'<span class="fbadge" title="Admin">'+FLAG+'</sp
 function focusOwnStrip(behavior){
   const r=$('rail'),own=r&&r.querySelector('.rs.me-highlight');
   if(!r||!own||!r.clientWidth)return false;
-  const railRect=r.getBoundingClientRect(),ownRect=own.getBoundingClientRect();
-  const target=r.scrollLeft+ownRect.left-railRect.left-(r.clientWidth-own.offsetWidth)/2;
+  // Gunakan koordinat layout, bukan getBoundingClientRect(), agar transform scale
+  // pada kartu yang sedang fokus tidak menggeser perhitungan titik tengah.
+  const target=own.offsetLeft+own.offsetWidth/2-r.clientWidth/2;
   const max=Math.max(0,r.scrollWidth-r.clientWidth);
   r.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:behavior||'auto'});
   return true;
@@ -294,6 +295,14 @@ function setupHeaderStudentCarousel(){
   if(!rail||rail.dataset.centerFocusReady==='1')return;
   rail.dataset.centerFocusReady='1';
   rail.addEventListener('scroll',scheduleHeaderStudentFocus,{passive:true});
+  // Roda mouse vertikal menggeser slider secara horizontal saat pointer berada di atasnya.
+  rail.addEventListener('wheel',event=>{
+    if(event.ctrlKey||!rail.scrollWidth||rail.scrollWidth<=rail.clientWidth)return;
+    const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;
+    if(!delta)return;
+    event.preventDefault();
+    rail.scrollLeft+=delta;
+  },{passive:false});
   window.addEventListener('resize',scheduleHeaderStudentFocus);
 }
 function renderStrip(){
