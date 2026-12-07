@@ -295,6 +295,14 @@ function setupHeaderStudentCarousel(){
   if(!rail||rail.dataset.centerFocusReady==='1')return;
   rail.dataset.centerFocusReady='1';
   rail.addEventListener('scroll',scheduleHeaderStudentFocus,{passive:true});
+  // Roda mouse vertikal menggeser slider secara horizontal saat pointer berada di atasnya.
+  rail.addEventListener('wheel',event=>{
+    if(event.ctrlKey||!rail.scrollWidth||rail.scrollWidth<=rail.clientWidth)return;
+    const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;
+    if(!delta)return;
+    event.preventDefault();
+    rail.scrollLeft+=delta;
+  },{passive:false});
   window.addEventListener('resize',scheduleHeaderStudentFocus);
 }
 function renderStrip(){
