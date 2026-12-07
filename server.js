@@ -1489,18 +1489,34 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/login' && method === 'POST') {
       const body = await readJson(req, res); if (!body) return;
-      const no = Number(body.no);
-      if (!Number.isInteger(no) || no < 1 || no > N) { await rlFail('ip:' + ipKey(req), ...LIMITS.ip); return fail(res, 401, 'bad_credentials', 'NIM atau password salah.'); }
+      const nim = isStr(body.nim, 40) ? String(body.nim).trim() : '';
+      const password = isStr(body.password, 200) ? body.password : '';
+      const hasNo = body.no !== undefined && body.no !== null && body.no !== '';
+      let no = hasNo ? Number(body.no) : null;
+      if (!nim || !password || (hasNo && (!Number.isInteger(no) || no < 1 || no > N))) {
+        await rlFail('ip:' + ipKey(req), ...LIMITS.ip);
+        return fail(res, 401, 'bad_credentials', 'NIM atau password salah.');
+      }
+      let acc = null;
+      if (no === null) {
+        for (let candidate = 1; candidate <= N; candidate++) {
+          const candidateAcc = await getDoc('akun/' + pad(candidate));
+          if (candidateAcc && candidateAcc.nim && String(candidateAcc.nim).trim().toLowerCase() === nim.toLowerCase()) {
+            no = candidate; acc = candidateAcc; break;
+          }
+        }
+      }
+      if (no === null) {
+        await rlFail('ip:' + ipKey(req), ...LIMITS.ip);
+        return fail(res, 401, 'bad_credentials', 'NIM atau password salah.');
+      }
       const lk = loginKeys(req, no);
       const wait = await rlWait([lk.pair, lk.acc, lk.ip]);
       if (wait) { res.setHeader('Retry-After', String(wait)); return fail(res, 429, 'rate_limited', 'Terlalu banyak percobaan. Coba lagi dalam ' + Math.ceil(wait / 60) + ' menit.'); }
-      const acc = await getDoc('akun/' + pad(no));
-      let ok = false;
-      if (acc && acc.nim && isStr(body.nim, 40) && isStr(body.password, 200)) {
-        ok = String(acc.nim).toLowerCase() === String(body.nim).trim().toLowerCase() && await checkPw(acc, body.password);
-      }
+      if (!acc) acc = await getDoc('akun/' + pad(no));
+      const ok = !!(acc && acc.nim && String(acc.nim).trim().toLowerCase() === nim.toLowerCase() && await checkPw(acc, password));
       if (!ok) { await recordFail(req, no); return fail(res, 401, 'bad_credentials', 'NIM atau password salah.'); }
-      await deleteDoc(RL(lk.pair)); // login benar: hitungan gagal dari perangkat ini dikosongkan
+      await deleteDoc(RL(lk.pair));
       const token = signToken(no, acc);
       setCookie(req, res, token, Math.floor(SESSION_MS / 1000));
       return json(res, 200, { no: no, admin: await isAdminNo(no), mainAdmin: adminRolePolicy.isMainAdmin(no) });

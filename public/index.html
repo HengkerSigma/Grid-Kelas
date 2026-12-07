@@ -48,7 +48,17 @@ document.documentElement.setAttribute('data-theme','dark');
     <svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg>
     <span class="gpi-wordmark"><span>FORMULA 1</span><b>ELSE3</b></span>
   </div>
-  <span class="gpi-kicker" aria-hidden="true">WELCOME TO THE GRID</span>
+  <div class="gpi-intro-copy">
+    <span class="gpi-kicker">Welcome to the grid</span>
+    <div class="gpi-student-name" id="gpiStudentName" hidden></div>
+    <div class="gpi-identity-choice" id="gpiIdentityChoice" hidden>
+      <span class="gpi-who">Who are you?</span>
+      <div class="gpi-choice-actions">
+        <button type="button" class="gpi-choice-btn" id="gpiGuestBtn">Guest</button>
+        <button type="button" class="gpi-choice-btn gpi-choice-primary" id="gpiStudentBtn">1ELSE3 Student</button>
+      </div>
+    </div>
+  </div>
 </div>
 <header class="top" id="top">
   <div class="inner gut masthead">
