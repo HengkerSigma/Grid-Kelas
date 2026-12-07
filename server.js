@@ -28,9 +28,10 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
-/* Global maintenance mode is ON by default. Set MAINTENANCE_MODE=0 in Vercel
- * environment variables and redeploy to restore normal access. */
-const MAINTENANCE_MODE = process.env.MAINTENANCE_MODE !== '0';
+/* TEMPORARY TESTING: maintenance bypass is enabled so non-admin visitors
+ * can test the public landing and loading flow. Restore the env-driven
+ * maintenance flag after testing. */
+const MAINTENANCE_MODE = false;
 const ROOT = __dirname;
 const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 const DEFAULT_PW = process.env.DEFAULT_PASSWORD || '12345678';
