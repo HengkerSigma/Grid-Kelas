@@ -1499,11 +1499,14 @@ const server = http.createServer(async (req, res) => {
       }
       let acc = null;
       if (no === null) {
-        for (let candidate = 1; candidate <= N; candidate++) {
-          const candidateAcc = await getDoc('akun/' + pad(candidate));
-          if (candidateAcc && candidateAcc.nim && String(candidateAcc.nim).trim().toLowerCase() === nim.toLowerCase()) {
-            no = candidate; acc = candidateAcc; break;
-          }
+        const accountRows = must(await supabase.from('app_data').select('key,content').like('key', 'akun/%'));
+        const matched = (accountRows.data || []).find(row =>
+          row.content && row.content.nim &&
+          String(row.content.nim).trim().toLowerCase() === nim.toLowerCase()
+        );
+        if (matched) {
+          const match = /^akun\/(\d{2})$/.exec(String(matched.key || ''));
+          if (match) { no = Number(match[1]); acc = matched.content; }
         }
       }
       if (no === null) {
