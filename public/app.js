@@ -223,13 +223,13 @@ function openTaskGallery(images,index){
 /* ---------- strip, students, courses ---------- */
 function fb(no){return isAd(no)?'<span class="fbadge" title="Admin">'+FLAG+'</span>':'';}
 function focusOwnStrip(behavior){
-  const r=$('rail'),own=r&&r.querySelector('.rs.me-highlight');
-  if(!r||!own||!r.clientWidth)return false;
-  // Gunakan koordinat layout, bukan getBoundingClientRect(), agar transform scale
-  // pada kartu yang sedang fokus tidak menggeser perhitungan titik tengah.
-  const target=own.offsetLeft+own.offsetWidth/2-r.clientWidth/2;
-  const max=Math.max(0,r.scrollWidth-r.clientWidth);
-  r.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:behavior||'auto'});
+  const r=$('rail');
+  const own=r&&r.querySelector('.rs[data-cycle-copy="1"].me-highlight');
+  if(!r||!r.clientWidth)return false;
+  const target=own
+    ?own.offsetLeft+own.offsetWidth/2-r.clientWidth/2
+    :r.querySelector('.rs[data-cycle-copy="1"]')?.offsetLeft||0;
+  r.scrollTo({left:target,behavior:behavior||'auto'});
   return true;
 }
 function scheduleFocusOwnStrip(behavior){
@@ -270,6 +270,18 @@ function receiveGreeting(id,g){if(!ME||!g||Number(g.senderNo)===Number(ME))retur
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')writePresence(true);});
 window.addEventListener('pagehide',()=>writePresence(false));
 window.addEventListener('pageshow',()=>{if(ME)startPresence();});
+function wrapHeaderStudentCarousel(){
+  const rail=$('rail');
+  if(!rail)return;
+  const first=rail.querySelector('.rs[data-cycle-copy="0"]');
+  const second=rail.querySelector('.rs[data-cycle-copy="1"]');
+  if(!first||!second)return;
+  const cycleWidth=second.offsetLeft-first.offsetLeft;
+  if(!cycleWidth)return;
+  const x=rail.scrollLeft;
+  if(x<cycleWidth*.5)rail.scrollLeft=x+cycleWidth;
+  else if(x>cycleWidth*1.5)rail.scrollLeft=x-cycleWidth;
+}
 function updateHeaderStudentFocus(){
   const rail=$('rail');
   if(!rail)return;
@@ -294,7 +306,7 @@ function setupHeaderStudentCarousel(){
   const rail=$('rail');
   if(!rail||rail.dataset.centerFocusReady==='1')return;
   rail.dataset.centerFocusReady='1';
-  rail.addEventListener('scroll',scheduleHeaderStudentFocus,{passive:true});
+  rail.addEventListener('scroll',()=>{wrapHeaderStudentCarousel();scheduleHeaderStudentFocus();},{passive:true});
   // Alihkan roda mouse ke scroll horizontal tanpa animasi smooth yang menumpuk.
   rail.addEventListener('wheel',event=>{
     if(event.ctrlKey||rail.scrollWidth<=rail.clientWidth)return;
@@ -314,13 +326,18 @@ function renderStrip(){
     h+='<button type="button" class="rs'+(Number(ME)===n?' me-highlight':'')+(presenceOnline(n)?' is-online':'')+'" role="listitem" data-act="open-student" data-no="'+n+'"'+(Number(ME)===n?' aria-current="true"':'')+' aria-label="'+esc(nameOf(n))+', absen '+n+(isAd(n)?', admin':'')+(presenceOnline(n)?', aktif':'')+'"><span class="sw"><span class="sav">'+photo('s'+PAD(n))+'</span>'+fb(n)+'</span><span class="rl"><b>'+n+'</b> '+esc(s?s.kode:'')+'</span></button>';
   }
   const r=$('rail'),x=r.scrollLeft,ownNo=Number(ME)||null;
-  r.innerHTML=h;
+  const copies=[0,1,2].map(copy=>h.replace(/data-act="open-student"/g,'data-cycle-copy="'+copy+'" data-act="open-student"'));
+  r.innerHTML=copies.join('');
   setupHeaderStudentCarousel();
-  scheduleHeaderStudentFocus();
   if(ownNo){
-    if(stripFocusedNo!==ownNo){scheduleFocusOwnStrip('smooth');stripFocusedNo=ownNo;}
+    if(stripFocusedNo!==ownNo){scheduleFocusOwnStrip('auto');stripFocusedNo=ownNo;}
     else r.scrollLeft=x;
-  }else{stripFocusedNo=null;r.scrollLeft=x;}
+  }else{
+    stripFocusedNo=null;
+    const first=r.querySelector('.rs[data-cycle-copy="1"]');
+    if(first)r.scrollLeft=first.offsetLeft+first.offsetWidth/2-r.clientWidth/2;
+  }
+  scheduleHeaderStudentFocus();
 }
 window.addEventListener('resize',()=>{if(ME)scheduleFocusOwnStrip('auto');});
 function renderStudents(){
