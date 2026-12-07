@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Unbounded:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=makrab-november-2026-v1">
+<link rel="stylesheet" href="grand-prix-intro.css?v=1">
 
 <!-- SEO -->
 <meta name="description" content="Portal digital Formula 1 ELSE3 untuk memantau perkuliahan, tugas, kehadiran, tim, dokumentasi, dan pencapaian mahasiswa.">
@@ -47,6 +48,15 @@
 <meta name="twitter:image:alt" content="Formula 1 ELSE3 — Grid Kelas">
 </head>
 <body>
+<div class="grand-prix-intro" id="grandPrixIntro" role="status" aria-live="polite" aria-label="Memasuki Formula 1 ELSE3">
+  <div class="gpi-grid" aria-hidden="true"></div>
+  <div class="gpi-speedlines" aria-hidden="true"></div>
+  <div class="gpi-lockup" id="grandPrixLockup" aria-hidden="true">
+    <svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg>
+    <span class="gpi-wordmark"><span>FORMULA 1</span><b>ELSE3</b></span>
+  </div>
+  <span class="gpi-kicker" aria-hidden="true">WELCOME TO THE GRID</span>
+</div>
 <header class="top" id="top">
   <div class="inner gut bar">
     <a class="brand" href="#beranda" data-view="beranda" data-mobile-nav-toggle aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi Formula 1 ELSE3">
@@ -142,6 +152,7 @@
 <script src="/file-utils.js"></script>
 <script src="/greeting-utils.js"></script>
 <script src="/activity-model.js"></script>
+<script src="grand-prix-intro.js?v=1"></script>
 <script src="app.js?v=room-online-attendance-admin-ui-v1"></script>
 <script src="/grade-recap.js?v=1"></script>
 <script src="/activity-recap.js?v=2"></script>
