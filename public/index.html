@@ -3,15 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script nonce="__CSP_NONCE__">
-/* Apply the saved color theme before stylesheets render to prevent a dark-mode flash. */
-(function(){
-  var theme='';
-  try{theme=localStorage.getItem('gk-theme')||'';}catch(e){}
-  if(theme!=='light'&&theme!=='dark'){
-    theme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  }
-  document.documentElement.setAttribute('data-theme',theme);
-})();
+/* Grid Kelas uses a fixed dark theme. */
+document.documentElement.setAttribute('data-theme','dark');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Formula 1 ELSE3 | Grid Kelas</title>
