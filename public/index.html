@@ -51,22 +51,21 @@ document.documentElement.setAttribute('data-theme','dark');
   <span class="gpi-kicker" aria-hidden="true">WELCOME TO THE GRID</span>
 </div>
 <header class="top" id="top">
-  <div class="inner gut bar">
-    <a class="brand" href="#beranda" data-view="beranda" data-mobile-nav-toggle aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi Formula 1 ELSE3">
+  <div class="inner gut masthead">
+    <div class="masthead-profile">
+      <button type="button" class="avbtn" id="meChip" data-act="open-login" aria-label="Akun"></button>
+      <div class="masthead-greeting">
+        <span class="masthead-greeting-title" id="headerGreetingTitle">Selamat datang di Grid Kelas</span>
+        <span class="masthead-greeting-subtitle" id="headerGreetingSubtitle">Formula 1 ELSE3 · 01ELSE003</span>
+      </div>
+    </div>
+    <a class="brand" href="#beranda" data-view="beranda" aria-label="Formula 1 ELSE3 - Beranda">
       <svg class="mark" viewBox="0 0 64 30" aria-hidden="true"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg>
-      <span class="wm">Formula 1 ELSE3</span>
     </a>
-    <nav class="nav" id="mainNav" aria-label="Navigasi utama">
-      <button type="button" class="nl" data-view="beranda">Beranda</button>
-      <button type="button" class="nl" data-view="mahasiswa">Mahasiswa</button>
-      <button type="button" class="nl" data-view="mata-kuliah">Mata Kuliah</button>
-      <button type="button" class="nl" data-view="pengelola" id="navAdmin" hidden>Pengelola</button>
-    </nav>
     <div class="hright">
       <time class="live-clock" id="liveClock" aria-label="Waktu saat ini di WIB">Memuat waktu…</time>
       <button type="button" class="login mode-preview" id="modePreviewBtn" data-act="toggle-preview-mode" aria-pressed="false" hidden>Mode Mahasiswa</button>
       <button type="button" class="login" id="loginBtn" data-act="open-login">Masuk / Daftar</button>
-      <button type="button" class="avbtn" id="meChip" data-act="open-login" aria-label="Akun"></button>
     </div>
   </div>
 </header>
@@ -129,6 +128,14 @@ document.documentElement.setAttribute('data-theme','dark');
     </div>
   </section>
 </main>
+
+<nav class="nav bottom-nav" id="mainNav" aria-label="Navigasi utama">
+  <button type="button" class="nl" data-view="beranda">Beranda</button>
+  <button type="button" class="nl" data-view="mahasiswa">Mahasiswa</button>
+  <button type="button" class="nl" data-view="mata-kuliah">Mata Kuliah</button>
+  <button type="button" class="nl" data-view="pengelola" id="navAdmin" hidden>Pengelola</button>
+</nav>
+
 
 <footer>
   <div class="inner gut">&copy; 2026 - Adriant Satryo Widodo</div>
