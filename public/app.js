@@ -2496,9 +2496,10 @@ async function clearMe(){
   const oldNo=ME;
   if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null;}
   if(oldNo&&db){try{await writePresence(false);}catch(e){}}
-  if(AUTH){await AUTH.logout();ME=null;SK=null;refreshAll();return;}
+  if(AUTH){await AUTH.logout();ME=null;SK=null;window.location.reload();return;}
   if(uid&&db){await db.doc('data/users/'+uid+'/profil').delete();}
-  else{ME=null;try{localStorage.removeItem('gk_me');}catch(e){}refreshAll();}
+  else{ME=null;try{localStorage.removeItem('gk_me');}catch(e){}}
+  window.location.reload();
 }
 function loadImg(file){
   return new Promise((res,rej)=>{
