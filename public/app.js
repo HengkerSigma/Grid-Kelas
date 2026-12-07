@@ -105,7 +105,6 @@ function attendanceMissingStatus(meeting,se,student,courseCode){
 const greetingText=(name,birthday)=>greetingUtils.greetingText(esc(name||'Mahasiswa'),birthday,jakartaParts());
 function semesterMeetingNow(){return coreUtils.semesterMeetingNow(today(),SEMESTER_ANCHOR_DATE,SEMESTER_ANCHOR_MEETING,PERT);}
 const meetingPhase=coreUtils.meetingPhase;
-function updateLiveClock(){const el=$('liveClock');if(!el)return;const now=new Date();el.dateTime=now.toISOString();el.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:APP_TZ,weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now)+' WIB';}
 const photo=key=>{const m=S.md[key],src=m&&(m.url||m.data);return src&&((m.url&&/^https:\/\//.test(src))||okImg(src))?'<img src="'+esc(src)+'" alt="">':SIL;};
 const stu=n=>S.st[PAD(n)]||null;
 const nameOf=n=>{const s=stu(n);return s?((s.depan||'')+' '+(s.belakang||'')).trim():'Mahasiswa '+n;};
@@ -564,7 +563,12 @@ function renderHeader(){
   if(previewBtn){
     const eligible=canPreviewStudentMode();
     previewBtn.hidden=!eligible;
-    previewBtn.textContent=studentPreviewMode?'Kembali ke Pengelola':'Mode Mahasiswa';
+    const modeLabel=studentPreviewMode?'Kembali ke Mode Pengelola':'Beralih ke Mode Mahasiswa';
+    previewBtn.innerHTML=studentPreviewMode
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2V16c3.2 2.4 6.8 2.4 10 0v-4.8M21 9v6"/></svg>';
+    previewBtn.setAttribute('aria-label',modeLabel);
+    previewBtn.title=modeLabel;
     previewBtn.setAttribute('aria-pressed',String(studentPreviewMode));
   }
   lb.textContent=ME?'':'Masuk / Daftar';
@@ -3652,8 +3656,6 @@ setView(view);
 refreshAll();
 
 /* Tombol Isi absen bergantung pada jam: periksa tiap 30 detik, tampilkan ulang hanya bila ada kuliah yang mulai/selesai. */
-updateLiveClock();
-setInterval(updateLiveClock,1000);
 setInterval(()=>{if(D&&D.kind==='hasil')loadHasil(true);},20000);
 setInterval(()=>{renderStrip();renderStudents();},15000); // perbarui status online saat heartbeat kedaluwarsa
 let liveSig='';
