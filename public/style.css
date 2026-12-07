@@ -1838,3 +1838,36 @@ h3.ph3{margin-bottom:16px;font-weight:600;letter-spacing:.045em}
   fill:var(--muted)!important;
   pointer-events:none;
 }
+
+/* Header masthead: signed-in profile at left, team mark centered, controls at right. */
+.top{position:relative;z-index:30;overflow:visible;border-bottom:1px solid var(--line);background:var(--bg)}
+.masthead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:88px;gap:18px}
+.masthead-profile{display:flex;align-items:center;gap:13px;min-width:0}
+.masthead-profile .avbtn{width:54px;height:54px;border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.masthead-greeting{display:grid;gap:4px;min-width:0}
+.masthead-greeting-title{font-family:var(--f-disp);font-size:clamp(.9rem,2vw,1.22rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.masthead-greeting-subtitle{font-size:.82rem;color:var(--muted);line-height:1.35}
+.masthead .brand{display:grid;place-items:center;width:66px;height:54px}
+.masthead .mark{width:58px;height:28px}
+.masthead .hright{justify-self:end;min-width:0}
+.bottom-nav{position:fixed;inset:auto 0 0;z-index:1000;display:flex;align-items:stretch;justify-content:center;gap:clamp(18px,5vw,64px);min-height:66px;padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -8px 28px rgba(0,0,0,.2)}
+.bottom-nav .nl{justify-content:center;min-height:44px;padding:0 8px;font-size:.95rem}
+.bottom-nav .nl[aria-current="true"]{color:var(--accent)}
+.bottom-nav .nl[aria-current="true"]::after{left:8px;right:8px;top:auto;bottom:-8px;height:3px;border-radius:3px 3px 0 0}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){
+ .masthead{min-height:76px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px}
+ .masthead-profile{gap:8px}
+ .masthead-profile .avbtn{width:42px;height:42px}
+ .masthead-greeting-title{font-size:.78rem}
+ .masthead-greeting-subtitle{font-size:.67rem}
+ .masthead .brand{width:42px;height:44px}
+ .masthead .mark{width:40px;height:20px}
+ .masthead .hright{gap:5px}
+ .live-clock{max-width:84px;font-size:.55rem}
+ .masthead .login{padding:6px 7px;font-size:.62rem;max-width:78px;white-space:normal;line-height:1.15}
+ .bottom-nav{justify-content:space-around;gap:4px;min-height:60px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ .bottom-nav .nl{flex:1;min-width:0;padding:0 3px;font-size:clamp(.68rem,2.7vw,.82rem);white-space:normal;text-align:center}
+ .bottom-nav .nl[aria-current="true"]::after{left:20%;right:20%;bottom:-6px}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}

@@ -556,11 +556,8 @@ function renderConstructor(){
 
 /* ---------- header, views ---------- */
 function toggleMobileNav(force){
-  const top=$('top'),trigger=document.querySelector('[data-mobile-nav-toggle]');
-  if(!top||!trigger)return;
-  const open=typeof force==='boolean'?force:!top.classList.contains('mobile-nav-open');
-  top.classList.toggle('mobile-nav-open',open);
-  trigger.setAttribute('aria-expanded',String(open));
+  /* Navigation is permanently visible in the bottom dock. */
+  return false;
 }
 function renderHeader(){
   const lb=$('loginBtn'),chip=$('meChip'),na=$('navAdmin'),previewBtn=$('modePreviewBtn');
@@ -570,13 +567,20 @@ function renderHeader(){
     previewBtn.textContent=studentPreviewMode?'Kembali ke Pengelola':'Mode Mahasiswa';
     previewBtn.setAttribute('aria-pressed',String(studentPreviewMode));
   }
-  const navToggle=document.querySelector('[data-mobile-nav-toggle]');
-  if(navToggle)navToggle.setAttribute('aria-expanded',String($('top').classList.contains('mobile-nav-open')));
   lb.textContent=ME?'':'Masuk / Daftar';
   lb.hidden=!!ME;
   chip.innerHTML=ME?photo('s'+PAD(ME)):SIL;
   chip.classList.toggle('adm',adm());
   chip.setAttribute('aria-label',ME?('Akun '+nameOf(ME)):'Masuk atau daftar');
+  const greetingTitle=$('headerGreetingTitle'),greetingSubtitle=$('headerGreetingSubtitle');
+  if(ME){
+    const student=stu(ME),account=S.ak[PAD(ME)],greeting=greetingText(nicknameOf(student),account&&account.tanggalLahir);
+    if(greetingTitle)greetingTitle.textContent=greeting.title+(isAd(ME)?' 🏁':'');
+    if(greetingSubtitle)greetingSubtitle.textContent=greeting.subtitle;
+  }else{
+    if(greetingTitle)greetingTitle.textContent='Selamat datang di Grid Kelas';
+    if(greetingSubtitle)greetingSubtitle.textContent='Formula 1 ELSE3 · 01ELSE003';
+  }
   na.hidden=!adm();
   if(view==='pengelola'&&!adm())setView('beranda');
   document.querySelectorAll('.nl[data-view]').forEach(b=>{if(b.dataset.view===view)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
@@ -1363,7 +1367,7 @@ function renderHome(force){
     const s0=stu(ME),ak=S.ak[PAD(ME)];
     $('homeLede').textContent='Cek jadwal, tugas, dan kabar terbaru kelasmu di sini.';
     const greeting=greetingText(nicknameOf(s0),ak&&ak.tanggalLahir);
-    h+='<div class="greet"><span class="gav">'+photo('s'+PAD(ME))+'</span><div><div class="gname"><span class="greeting-title">'+greeting.title+(isAd(ME)?' '+FLAG:'')+'</span><span class="greeting-subtitle">'+greeting.subtitle+'</span></div></div></div>';
+    
     h+=homeTiles(ME);
     const left=[],right=[];
     left.push(schedPanel(sched,dayN));
