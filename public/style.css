@@ -1871,3 +1871,57 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
  .bottom-nav .nl[aria-current="true"]::after{left:20%;right:20%;bottom:-6px}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
+
+
+/* Top-right circular controls: tutorial and role switch share one compact cluster. */
+.gk-tour-help{
+  top:18px!important;
+  right:18px!important;
+  bottom:auto!important;
+  width:46px;
+  height:46px;
+  font-size:0;
+}
+.gk-tour-help::before{
+  content:"?";
+  font:800 21px 'Unbounded',sans-serif;
+}
+#modePreviewBtn.mode-preview{
+  position:fixed;
+  top:18px;
+  right:76px;
+  z-index:2147483647;
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  min-width:46px;
+  padding:0;
+  border:2px solid rgba(255,255,255,.9);
+  border-radius:50%;
+  background:#242b37;
+  color:#fff;
+  box-shadow:0 5px 22px rgba(0,0,0,.38),0 0 0 5px rgba(225,6,0,.15);
+  cursor:pointer;
+}
+#modePreviewBtn.mode-preview[hidden]{display:none!important}
+#modePreviewBtn.mode-preview svg{
+  display:block;
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#modePreviewBtn.mode-preview:hover{
+  transform:translateY(-2px);
+  border-color:#e10600;
+  background:#303949;
+}
+.gk-tour-help:hover{transform:translateY(-2px)}
+@media(max-width:600px){
+  .gk-tour-help{top:12px!important;right:12px!important;bottom:auto!important;width:42px;height:42px}
+  #modePreviewBtn.mode-preview{top:12px;right:64px;width:42px;height:42px;min-width:42px}
+}
