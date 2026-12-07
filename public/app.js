@@ -283,6 +283,44 @@ function renderStrip(){
   }else{stripFocusedNo=null;r.scrollLeft=x;}
 }
 window.addEventListener('resize',()=>{if(ME)scheduleFocusOwnStrip('auto');});
+function updateStudentCarouselFocus(){
+  const grid=$('sgrid');
+  if(!grid)return;
+  const bounds=grid.getBoundingClientRect(),center=bounds.left+bounds.width/2;
+  let closest=null,distance=Infinity;
+  grid.querySelectorAll('li').forEach(item=>{
+    const card=item.querySelector('.scard');
+    if(!card)return;
+    const rect=card.getBoundingClientRect(),d=Math.abs(rect.left+rect.width/2-center);
+    if(d<distance){distance=d;closest=card;}
+  });
+  grid.querySelectorAll('.scard.is-centered').forEach(card=>card.classList.remove('is-centered'));
+  if(closest)closest.classList.add('is-centered');
+}
+let studentCarouselFrame=0;
+function scheduleStudentCarouselFocus(){
+  if(studentCarouselFrame)cancelAnimationFrame(studentCarouselFrame);
+  studentCarouselFrame=requestAnimationFrame(()=>{
+    studentCarouselFrame=0;
+    updateStudentCarouselFocus();
+  });
+}
+function focusOwnStudentCard(behavior){
+  const grid=$('sgrid'),own=grid&&grid.querySelector('.scard.me-highlight');
+  if(!grid||!own||!grid.clientWidth)return false;
+  const gridRect=grid.getBoundingClientRect(),cardRect=own.getBoundingClientRect();
+  const target=grid.scrollLeft+cardRect.left-gridRect.left-(grid.clientWidth-cardRect.width)/2;
+  grid.scrollTo({left:target,behavior:behavior||'auto'});
+  scheduleStudentCarouselFocus();
+  return true;
+}
+function setupStudentCarousel(){
+  const grid=$('sgrid');
+  if(!grid||grid.dataset.carouselReady==='1')return;
+  grid.dataset.carouselReady='1';
+  grid.addEventListener('scroll',scheduleStudentCarouselFocus,{passive:true});
+  window.addEventListener('resize',scheduleStudentCarouselFocus);
+}
 function renderStudents(){
   const note=$('snote');
   if(dbState==='none'){note.hidden=false;note.textContent='Data kelas tidak bisa dimuat di tampilan ini. Buka halaman dengan akun yang punya akses.';}
@@ -299,6 +337,13 @@ function renderStudents(){
   }
   $('sgrid').innerHTML=h;
   $('sgrid').setAttribute('aria-busy',String(!loaded.st));
+  setupStudentCarousel();
+  if(ME&&$('sgrid').dataset.focusedStudent!==String(ME)){
+    $('sgrid').dataset.focusedStudent=String(ME);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>focusOwnStudentCard('smooth')));
+  }else{
+    scheduleStudentCarouselFocus();
+  }
 }
 function aktifCount(k){let c=0;Object.values(S.tu).forEach(t=>{if(t.k===k&&!isLocked(t))c++;});return c;}
 function dosenHtml(c){
