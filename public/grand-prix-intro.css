@@ -6,7 +6,7 @@
 }
 .grand-prix-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 .gpi-grid{
-  position:absolute;inset:-30%;z-index:-2;opacity:.2;
+  position:absolute;inset:-30%;z-index:0;opacity:.2;
   background:
     linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.07) 49%,transparent 50%) 0 0/54px 54px,
     linear-gradient(25deg,transparent 0 48%,rgba(255,255,255,.045) 49%,transparent 50%) 0 0/54px 54px;
@@ -14,13 +14,13 @@
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 75%,transparent);
   mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 75%,transparent);
 }
-.grand-prix-intro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(225,6,0,.13),transparent 48%)}
-.gpi-speedlines{position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+.grand-prix-intro::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(225,6,0,.13),transparent 48%)}
+.gpi-speedlines{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;
   background:repeating-linear-gradient(172deg,transparent 0 7%,rgba(225,6,0,.0) 7.1% 7.5%,rgba(225,6,0,.32) 7.6% 7.75%,transparent 7.9% 15%);
   transform:translateX(-35%) skewX(-18deg);
 }
 .gpi-lockup{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px);
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px);
   width:max-content;max-width:88vw;min-height:90px;white-space:nowrap;
   transform:translate3d(0,0,0);will-change:transform;
 }
@@ -33,7 +33,7 @@
   clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-24px);
 }
 .gpi-wordmark b{color:#e10600;font-weight:800}
-.gpi-kicker{position:absolute;top:calc(50% + 78px);left:50%;transform:translate(-50%,12px);
+.gpi-kicker{position:absolute;z-index:1;top:calc(50% + 78px);left:50%;transform:translate(-50%,12px);
   font:700 10px/1 'Titillium Web',sans-serif;letter-spacing:.34em;color:rgba(255,255,255,.48);
   opacity:0;white-space:nowrap;
 }
