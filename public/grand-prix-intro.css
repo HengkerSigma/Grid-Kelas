@@ -74,3 +74,7 @@ body.gpi-pending .bottom-nav,body.gpi-running .bottom-nav{visibility:hidden!impo
 @media(max-width:370px){
  .gpi-course{width:68px;max-width:68px;font-size:6px}
 }
+
+/* Keep previous title cards out of view during the final welcome state. */
+.grand-prix-intro.is-finale .gpi-lockup,
+.grand-prix-intro.is-finale .gpi-event-card{opacity:0;pointer-events:none}
