@@ -13,12 +13,15 @@
   var studentBtn=document.getElementById('gpiStudentBtn');
   var skipBtn=document.getElementById('gpiSkip');
   var canvas=document.getElementById('gpiGlobe');
+  var track=document.getElementById('gpiTrack');
+  var car=document.getElementById('gpiCar');
   var labelLayer=document.getElementById('gpiLabels');
   if(!overlay||!lockup||!headerBrand){document.body.classList.remove('gpi-pending');if(overlay)overlay.remove();return;}
 
   /* ---------- timeline (ms) ---------- */
-  var T={partner:1500,title:2700,orbit:4900,orbitLen:6600,zoomLen:1500,finaleGap:250};
-  T.zoom=T.orbit+T.orbitLen;T.finale=T.zoom+T.zoomLen+T.finaleGap;
+  var T={partner:1500,title:2700,orbit:4900,orbitLen:11000,zoomLen:1600,hold:2300,diveLen:1100,drawLen:2300};
+  T.zoom=T.orbit+T.orbitLen;T.located=T.zoom+T.zoomLen;T.dive=T.located+T.hold;
+  T.track=T.dive+900;T.finale=T.track+T.drawLen-500;T.end=T.track+T.drawLen;
 
   /* ---------- course "calendar" around the globe ---------- */
   var HOME={lat:-6.12,lon:106.15+360,no:'UNPAM',name:'KOTA SERANG',home:true};
@@ -63,6 +66,7 @@
     var el=document.createElement('div');el.className='gpi-label'+(s.home?' is-home':'');
     el.innerHTML='<span class="pin"></span><span class="tag"><span class="no"></span><span class="nm"></span></span>';
     el.querySelector('.no').textContent=s.no;el.querySelector('.nm').textContent=s.name;
+    if(s.home){var loc=document.createElement('span');loc.className='loc';loc.innerHTML='<b>Walantaka,</b>Kota Serang, Banten';el.appendChild(loc);}
     el.style.display='none';labelLayer.appendChild(el);s.el=el;s.shown=false;
   });
 
@@ -77,7 +81,8 @@
   function easeInOut(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
   function view(ms){
     var o=hermite((ms-T.orbit)/T.orbitLen,.85),z=easeInOut((ms-T.zoom)/T.zoomLen);
-    return {lon:LON_START+(LON_END-LON_START)*o,lat:LAT_START+(LAT_END-LAT_START)*o,zoom:1+1.5*z,cyF:.5-.12*z,z:z};
+    var d=Math.max(0,Math.min(1,(ms-T.dive)/T.diveLen));d=d*d*d;
+    return {lon:LON_START+(LON_END-LON_START)*o,lat:LAT_START+(LAT_END-LAT_START)*o,zoom:(1+1.5*z)*(1+7*d),cyF:.5-.12*z+.12*d,z:z};
   }
   function draw(ms){
     if(!ctx)return;
@@ -130,7 +135,7 @@
     /* labels */
     STOPS.forEach(function(s){
       var q=proj(s.v),reveal=st.lon>=s.lon-LEAD,op=reveal?Math.max(0,Math.min(1,(q[2]-.08)*4)):0;
-      if(!s.home)op*=routeFade;
+      if(!s.home)op*=routeFade;else s.el.classList.toggle('is-located',ms>=T.located);
       if(op<=0){if(s.shown){s.el.style.display='none';s.shown=false;}return;}
       if(!s.shown){s.el.style.display='flex';s.shown=true;s.w=s.el.offsetWidth;}
       var sx=cx+q[0]*R,sy=cy-q[1]*R,pin=s.home?10:7,flip=sx+s.w>W-12;
@@ -151,18 +156,32 @@
     if(ms>=T.title)c.add('is-title');
     if(ms>=T.orbit)c.add('is-orbit');
     if(ms>=T.zoom)c.add('is-zoom');
+    if(ms>=T.dive)c.add('is-dive');
+    if(ms>=T.track)c.add('is-track');
     if(ms>=T.finale)completeSequence();
   }
   function frame(now){
     if(exiting)return;
     var ms=now-t0;setStage(ms);
-    if(ms>=T.orbit-400)draw(ms);
-    if(ms<T.finale+400)raf=requestAnimationFrame(frame);else raf=0;
+    if(ms>=T.orbit-400&&ms<T.track+100)draw(ms);
+    if(ms>=T.track)drawTrack(ms);
+    raf=requestAnimationFrame(frame);
   }
-  function skip(){if(sequenceComplete)return;t0=performance.now()-T.finale-500;setStage(T.finale+500);draw(T.finale+500);}
+  var trackLen=0;
+  function drawTrack(ms){
+    if(!track||!track.getTotalLength)return;
+    if(!trackLen){trackLen=track.getTotalLength();track.style.strokeDasharray=trackLen+' '+trackLen;}
+    var p=easeInOut((ms-T.track)/T.drawLen);
+    track.style.strokeDashoffset=String(trackLen*(1-p));
+    if(car&&ms>=T.finale){
+      var lap=7000,start=trackLen*.2,pt=track.getPointAtLength((start+((ms-T.finale)%lap)/lap*trackLen)%trackLen);
+      car.setAttribute('cx',pt.x.toFixed(1));car.setAttribute('cy',pt.y.toFixed(1));
+    }
+  }
+  function skip(){if(sequenceComplete)return;t0=performance.now()-T.end;setStage(T.end);drawTrack(T.end);}
   function wait(ms){return new Promise(function(resolve){window.setTimeout(resolve,ms);});}
   function showStudent(name){if(studentName){studentName.textContent=name||'1ELSE3 Student';studentName.hidden=false;}if(choice)choice.hidden=true;}
-  function showChoice(){if(studentName)studentName.hidden=true;if(choice)choice.hidden=false;if(guestBtn)try{guestBtn.focus({preventScroll:true});}catch(e){}}
+  function showChoice(){if(studentName)studentName.hidden=true;if(choice)choice.hidden=false;}
   function finish(){
     if(exiting)return;exiting=true;
     if(raf)cancelAnimationFrame(raf);window.removeEventListener('resize',onResize);
