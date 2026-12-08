@@ -13,7 +13,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Unbounded:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=makrab-november-2026-v1">
-<link rel="stylesheet" href="grand-prix-intro.css?v=3">
+<link rel="stylesheet" href="grand-prix-intro.css?v=4">
 
 <!-- SEO -->
 <meta name="description" content="Portal digital Formula 1 ELSE3 untuk memantau perkuliahan, tugas, kehadiran, tim, dokumentasi, dan pencapaian mahasiswa.">
@@ -55,17 +55,46 @@ document.documentElement.setAttribute('data-theme','dark');
     <div class="gpi-event"><span class="gpi-line"><span>FORMULA 1</span></span><span class="gpi-line"><span><em>ELSE3</em></span></span></div>
     <div class="gpi-year"><span>2026</span></div>
   </div>
+  <div class="gpi-wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gpi-track-scene" aria-hidden="true">
+    <svg class="gpi-track-map" id="gpiTrackMap" viewBox="130 0 720 820">
+      <g class="gpi-map-deco">
+        <path class="bld" d="M205,400 350,430 345,500 450,550 625,520 610,640 560,800 420,760 150,640 140,580Z"/>
+        <path class="fld" d="M330,40 500,72 470,205 325,185Z"/>
+        <path class="fld" d="M155,270 258,240 285,320 180,352Z"/>
+        <path class="rd" d="M555,0 545,40M480,25 545,40M690,70 850,95M378,392 300,386 235,398M645,405C690,440 740,560 830,740M575,105C565,200 555,320 600,430M130,632 330,800"/>
+        <text x="300" y="640">GEDUNG KAMPUS</text><text x="345" y="135">MINISOCCER</text><text x="168" y="312">BASKET</text>
+      </g>
+      <path class="gpi-track-under" d="M545,40C559,34 596,47 620,52C644,57 682,54 690,70C698,86 674,115 668,150C662,185 659,238 655,280C651,322 650,371 645,400C640,429 636,439 622,455C608,471 585,483 560,495C535,507 490,522 470,525C450,528 449,527 438,515C427,503 415,475 405,455C395,435 377,412 378,395C379,378 396,368 410,350C424,332 445,306 460,285C475,264 488,243 500,222C512,201 524,182 530,160C536,138 536,110 538,90C540,70 531,46 545,40Z"/>
+      <path class="gpi-track-line" id="gpiTrack" d="M545,40C559,34 596,47 620,52C644,57 682,54 690,70C698,86 674,115 668,150C662,185 659,238 655,280C651,322 650,371 645,400C640,429 636,439 622,455C608,471 585,483 560,495C535,507 490,522 470,525C450,528 449,527 438,515C427,503 415,475 405,455C395,435 377,412 378,395C379,378 396,368 410,350C424,332 445,306 460,285C475,264 488,243 500,222C512,201 524,182 530,160C536,138 536,110 538,90C540,70 531,46 545,40Z"/>
+      <g class="gpi-map-marks">
+        <path class="sf" d="M641,268 671,272"/>
+        <g class="turn"><circle cx="712" cy="62" r="11"/><text x="712" y="66">1</text></g>
+        <g class="turn"><circle cx="646" cy="478" r="11"/><text x="646" y="482">2</text></g>
+        <g class="turn"><circle cx="425" cy="540" r="11"/><text x="425" y="544">3</text></g>
+        <g class="turn"><circle cx="352" cy="392" r="11"/><text x="352" y="396">4</text></g>
+        <g class="turn"><circle cx="518" cy="28" r="11"/><text x="518" y="32">5</text></g>
+        <text class="sf-label" x="684" y="276">START</text>
+      </g>
+      <circle class="gpi-car" id="gpiCar" r="7" cx="656" cy="270"/>
+    </svg>
+  </div>
   <div class="gpi-intro-copy">
-    <div class="gpi-lockup" id="grandPrixLockup" aria-hidden="true">
-      <svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg>
+    <div class="gpi-finale-head">
+      <span class="gpi-finale-kicker">WALANTAKA · KOTA SERANG · BANTEN</span>
+      <span class="gpi-kicker">Welcome to the grid!</span>
     </div>
-    <span class="gpi-kicker">Welcome to the grid!</span>
-    <div class="gpi-student-name" id="gpiStudentName" hidden></div>
-    <div class="gpi-identity-choice" id="gpiIdentityChoice" hidden>
-      <div class="gpi-choice-actions">
-        <button type="button" class="gpi-choice-btn" id="gpiGuestBtn">Mode Tamu</button>
-        <button type="button" class="gpi-choice-btn gpi-choice-primary" id="gpiStudentBtn">Mode Mahasiswa</button>
+    <div class="gpi-round-card">
+      <div class="gpi-round-head">
+        <span class="gpi-lockup" id="grandPrixLockup" aria-hidden="true"><svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg></span>
+        <b>FORMULA 1 <em>ELSE3</em></b>
       </div>
+      <div class="gpi-student-name" id="gpiStudentName" hidden></div>
+      <div class="gpi-identity-choice" id="gpiIdentityChoice" hidden>
+        <button type="button" class="gpi-row gpi-row-btn" id="gpiStudentBtn"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Mahasiswa</span><i aria-hidden="true">&#8250;</i></button>
+        <button type="button" class="gpi-row gpi-row-btn" id="gpiGuestBtn"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Tamu</span><i aria-hidden="true">&#8250;</i></button>
+      </div>
+      <div class="gpi-row gpi-row-credit"><span class="gpi-row-l">Dibuat oleh :</span><span class="gpi-row-v">Adriant Satryo Widodo</span></div>
     </div>
   </div>
   <button type="button" class="gpi-skip" id="gpiSkip">Lewati &#8250;</button>
@@ -166,7 +195,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <script src="/file-utils.js"></script>
 <script src="/greeting-utils.js"></script>
 <script src="/activity-model.js"></script>
-<script src="grand-prix-intro.js?v=3"></script>
+<script src="grand-prix-intro.js?v=4"></script>
 <script src="app.js?v=room-online-attendance-admin-ui-v1"></script>
 <script src="/grade-recap.js?v=1"></script>
 <script src="/activity-recap.js?v=2"></script>
