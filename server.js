@@ -1747,7 +1747,7 @@ const server = http.createServer(async (req, res) => {
         const nonce = crypto.randomBytes(18).toString('base64');
         body = Buffer.from(buf.toString('utf8').replace(
           '<script nonce="__CSP_NONCE__">',
-          '<script nonce="' + nonce + '">\\nwindow.GRID_KELAS_MAINTENANCE = ' + (MAINTENANCE_MODE ? 'true' : 'false') + ';'
+          '<script nonce="' + nonce + '">\nwindow.GRID_KELAS_MAINTENANCE = ' + (MAINTENANCE_MODE ? 'true' : 'false') + ';'
         ), 'utf8');
         h['Content-Security-Policy'] = CSP.replace(
           "script-src 'self'",
