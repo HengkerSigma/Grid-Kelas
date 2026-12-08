@@ -65,3 +65,12 @@ body.gpi-pending .bottom-nav,body.gpi-running .bottom-nav{visibility:hidden!impo
  .gpi-orbit-track,.gpi-earth:before,.gpi-land{animation:none!important}.gpi-globe-stage{transition:none}
  .grand-prix-intro.is-finale .gpi-globe-stage{opacity:0}.gpi-intro-copy{transition:none}
 }
+
+/* Full subject labels remain legible as they orbit the globe. */
+.gpi-course{width:108px;max-width:108px;min-width:0;height:auto;min-height:28px;padding:5px 7px;white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:7px;line-height:1.15;letter-spacing:.035em}
+@media(max-width:600px){
+ .gpi-course{width:76px;max-width:76px;min-height:27px;padding:4px 5px;font-size:6.5px;line-height:1.1}
+}
+@media(max-width:370px){
+ .gpi-course{width:68px;max-width:68px;font-size:6px}
+}
