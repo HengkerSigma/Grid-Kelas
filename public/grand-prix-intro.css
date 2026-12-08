@@ -1,80 +1,91 @@
-/* Grid-Kelas opening sequence — F1-inspired cinematic edition */
-.grand-prix-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#050609;color:#fff;isolation:isolate;opacity:1;visibility:visible;transition:opacity .62s ease,visibility .62s ease}
+/* Grid-Kelas opening sequence v3 — F1 season-opener title sequence, ELSE3 edition.
+   Stages (classes on .grand-prix-intro): is-mark → is-partner → is-title → is-orbit → is-zoom → is-finale */
+.grand-prix-intro{position:fixed;inset:0;z-index:1000;display:block;overflow:hidden;background:#030407;color:#fff;isolation:isolate;opacity:1;visibility:visible;transition:opacity .62s ease,visibility .62s ease;--gpi-red:#e10600}
 .grand-prix-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.gpi-grid{position:absolute;inset:-30%;z-index:0;opacity:.16;background:linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.07) 49%,transparent 50%) 0 0/54px 54px,linear-gradient(25deg,transparent 0 48%,rgba(255,255,255,.045) 49%,transparent 50%) 0 0/54px 54px;transform:perspective(700px) rotateX(58deg) scale(1.5);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 75%,transparent)}
-.grand-prix-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(225,6,0,.14),transparent 53%);pointer-events:none}
-.gpi-speedlines{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(172deg,transparent 0 7%,rgba(225,6,0,0) 7.1% 7.5%,rgba(225,6,0,.32) 7.6% 7.75%,transparent 7.9% 15%);transform:translateX(-35%) skewX(-18deg)}
-.gpi-lockup{position:absolute;z-index:4;top:50%;left:50%;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px);width:max-content;max-width:90vw;min-height:90px;white-space:nowrap;transform:translate(-50%,-50%);will-change:transform;transition:opacity .55s ease,filter .55s ease}
-.gpi-mark{width:clamp(86px,15vw,140px);height:auto;fill:#e10600;flex:none;filter:drop-shadow(0 0 24px rgba(225,6,0,.4));transform:translateX(22px) scale(.82);opacity:0}
-.gpi-wordmark{display:flex;align-items:baseline;gap:.28em;font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(17px,3.3vw,30px);font-weight:800;letter-spacing:-.065em;clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-24px)}
-.gpi-wordmark b{color:#e10600;font-weight:800}
-.grand-prix-intro.is-formed .gpi-mark{animation:gpi-mark-in .72s cubic-bezier(.16,1,.3,1) forwards}
-.grand-prix-intro.is-formed .gpi-wordmark{animation:gpi-title-flow .9s cubic-bezier(.16,1,.3,1) .42s forwards}
-@keyframes gpi-mark-in{0%{opacity:0;transform:translateX(22px) scale(.82)}70%{opacity:1}100%{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes gpi-title-flow{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-24px)}55%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}}
-.gpi-event-card{position:absolute;z-index:5;top:50%;left:50%;width:min(90vw,560px);text-align:center;opacity:0;transform:translate(-50%,-38%) scale(.94);pointer-events:none;transition:opacity .65s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.gpi-event-kicker{display:block;color:rgba(255,255,255,.58);font:700 9px/1.4 'Titillium Web',sans-serif;letter-spacing:.25em;margin-bottom:17px}
-.gpi-event-card strong{display:block;font:800 clamp(28px,6vw,62px)/1 'Unbounded',sans-serif;letter-spacing:-.075em}
-.gpi-event-card strong em{font-style:normal;color:#e10600}
-.gpi-event-year{display:block;margin-top:13px;color:#fff;font:600 clamp(16px,2.8vw,24px)/1 'Unbounded',sans-serif;letter-spacing:.34em}
-.grand-prix-intro.is-event .gpi-lockup{opacity:0;transform:translate(-50%,-90%) scale(.82)}
-.grand-prix-intro.is-event .gpi-event-card{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.gpi-globe-stage{position:absolute;z-index:3;left:50%;top:53%;width:min(100vw,760px);height:430px;transform:translate(-50%,-42%) scale(.78);opacity:0;pointer-events:none;transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1)}
-.gpi-earth{position:absolute;left:50%;top:43%;width:190px;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 27%,#8ab5c0 0,#367d89 16%,#15475d 47%,#071725 76%);box-shadow:inset -24px -12px 35px rgba(0,0,0,.8),inset 10px 5px 22px rgba(255,255,255,.25),0 0 55px rgba(49,134,158,.24),0 0 130px rgba(225,6,0,.12)}
-.gpi-earth:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 17%,rgba(4,22,35,.55) 18% 19%,transparent 20% 35%),linear-gradient(90deg,transparent 40%,rgba(0,0,0,.55) 88%);animation:gpi-earth-shade 9s linear infinite}
-.gpi-land{position:absolute;inset:0;width:100%;height:100%;opacity:.8;filter:drop-shadow(0 0 5px rgba(157,211,170,.25));animation:gpi-land-drift 12s linear infinite}
-.gpi-orbit-ring{position:absolute;left:50%;top:43%;width:330px;height:170px;border:1px solid rgba(255,255,255,.18);border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg)}
-.gpi-orbit-ring.ring-b{width:430px;height:230px;border-color:rgba(225,6,0,.38);transform:translate(-50%,-50%) rotate(34deg)}
-.gpi-orbit-track{position:absolute;left:50%;top:43%;width:470px;height:470px;transform:translate(-50%,-50%);animation:gpi-orbit-spin 22s linear infinite}
-.gpi-course{position:absolute;left:50%;top:50%;display:grid;place-items:center;min-width:56px;height:27px;padding:0 9px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(9,13,20,.86);box-shadow:0 4px 18px rgba(0,0,0,.3);color:#fff;font:700 9px/1 'Unbounded',sans-serif;letter-spacing:.08em;backdrop-filter:blur(8px);transform:rotate(var(--a)) translateX(220px) rotate(calc(var(--a)*-1))}
-.c1{--a:0deg}.c2{--a:40deg}.c3{--a:80deg}.c4{--a:120deg}.c5{--a:160deg}.c6{--a:200deg}.c7{--a:240deg}.c8{--a:280deg}.c9{--a:320deg}
-.gpi-orbit-caption{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);white-space:nowrap;color:rgba(255,255,255,.5);font:700 9px/1 'Titillium Web',sans-serif;letter-spacing:.22em}
-@keyframes gpi-orbit-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes gpi-earth-shade{to{transform:rotate(360deg)}}
-@keyframes gpi-land-drift{to{transform:translateX(12px)}}
-.grand-prix-intro.is-orbit .gpi-event-card{opacity:0;transform:translate(-50%,-70%) scale(.9)}
-.grand-prix-intro.is-orbit .gpi-globe-stage{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.grand-prix-intro.is-orbit .gpi-lockup{opacity:0}
-.gpi-intro-copy{position:absolute;z-index:7;left:50%;top:calc(50% + 150px);width:min(90vw,430px);transform:translate(-50%,15px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;opacity:0;transition:opacity .7s ease,transform .7s ease}
-.gpi-kicker{display:block;color:#fff;font:700 clamp(18px,3.5vw,25px)/1.25 'Unbounded',sans-serif;letter-spacing:-.04em;text-shadow:0 2px 20px #000}
-.gpi-student-name{color:#fff;font:600 clamp(14px,2.5vw,18px)/1.4 'Titillium Web',sans-serif;letter-spacing:.035em;max-width:100%;overflow-wrap:anywhere}
-.gpi-identity-choice{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:2px}
-.gpi-who{color:#fff;font:700 clamp(20px,3vw,25px)/1.2 'Unbounded',sans-serif;letter-spacing:-.045em}
+.grand-prix-intro:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(225,6,0,.10),transparent 70%);pointer-events:none}
+
+/* Globe canvas + orbiting course labels */
+.gpi-globe{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;transform:scale(.86);transition:opacity 1.1s ease,transform 1.6s cubic-bezier(.16,1,.3,1)}
+.grand-prix-intro.is-orbit .gpi-globe,.grand-prix-intro.is-zoom .gpi-globe,.grand-prix-intro.is-finale .gpi-globe{opacity:1;transform:none}
+.grand-prix-intro.is-finale .gpi-globe{opacity:.42;transition:opacity 1.2s ease}
+.grand-prix-intro.is-finale .gpi-labels{opacity:.9}
+.gpi-intro-copy:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150%;height:190%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(3,4,7,.85) 0,rgba(3,4,7,.55) 45%,transparent 70%);pointer-events:none}
+.gpi-labels{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gpi-label{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;will-change:transform,opacity;opacity:0}
+.gpi-label .pin{width:7px;height:7px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(225,6,0,.45),0 0 12px rgba(225,6,0,.9)}
+.gpi-label .tag{display:flex;align-items:stretch;background:rgba(5,7,12,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);transform-origin:left center;animation:gpi-tag-in .55s cubic-bezier(.16,1,.3,1) both}
+.gpi-label .no{display:grid;place-items:center;padding:0 7px;background:var(--gpi-red);font:800 9px/1 'Unbounded',sans-serif;letter-spacing:.02em}
+.gpi-label .nm{padding:6px 16px 6px 9px;font:700 11px/1 'Titillium Web',sans-serif;letter-spacing:.16em}
+.gpi-label.is-home .pin{width:10px;height:10px;background:var(--gpi-red);box-shadow:0 0 0 0 rgba(225,6,0,.7);animation:gpi-pulse 1.4s ease-out infinite}
+.gpi-label.is-home .no{background:#fff;color:#050609}
+@keyframes gpi-tag-in{from{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:0}to{clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);opacity:1}}
+@keyframes gpi-pulse{0%{box-shadow:0 0 0 0 rgba(225,6,0,.75)}100%{box-shadow:0 0 0 22px rgba(225,6,0,0)}}
+.gpi-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.75) 100%),linear-gradient(to bottom,rgba(0,0,0,.5),transparent 18%,transparent 82%,rgba(0,0,0,.6))}
+
+/* Stage 1 — the F mark builds stripe by stripe */
+.gpi-hero-mark{position:absolute;z-index:5;left:50%;top:50%;width:clamp(120px,22vw,220px);transform:translate(-50%,-50%);overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1),width .9s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+.gpi-hero-mark svg{display:block;width:100%;height:auto;fill:var(--gpi-red);filter:drop-shadow(0 0 28px rgba(225,6,0,.45))}
+.gpi-hero-mark path{transform:translateX(115%);opacity:0}
+.grand-prix-intro.is-mark .gpi-hero-mark .s1{animation:gpi-stripe .62s cubic-bezier(.16,1,.3,1) .05s forwards}
+.grand-prix-intro.is-mark .gpi-hero-mark .s2{animation:gpi-stripe .62s cubic-bezier(.16,1,.3,1) .17s forwards}
+.grand-prix-intro.is-mark .gpi-hero-mark .s3{animation:gpi-stripe .62s cubic-bezier(.16,1,.3,1) .29s forwards}
+@keyframes gpi-stripe{to{transform:none;opacity:1}}
+.gpi-glint{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);mix-blend-mode:overlay;transform:translateX(-120%)}
+.grand-prix-intro.is-mark .gpi-glint{animation:gpi-glint .9s ease-in-out .85s forwards}
+@keyframes gpi-glint{to{transform:translateX(120%)}}
+.grand-prix-intro.is-partner .gpi-hero-mark,.grand-prix-intro.is-title .gpi-hero-mark{width:clamp(64px,9vw,92px);transform:translate(-50%,calc(-50% - clamp(150px,19vw,192px)))}
+.grand-prix-intro.is-orbit .gpi-hero-mark,.grand-prix-intro.is-zoom .gpi-hero-mark,.grand-prix-intro.is-finale .gpi-hero-mark{opacity:0;transform:translate(-50%,calc(-50% - 220px))}
+
+/* Stage 2/3 — title card: partner line, event name, season */
+.gpi-title{position:absolute;z-index:5;left:50%;top:50%;width:min(92vw,760px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .6s ease,transform .9s cubic-bezier(.7,0,.2,1)}
+.gpi-partner{display:flex;align-items:center;gap:14px;font:700 clamp(12px,1.9vw,17px)/1 'Titillium Web',sans-serif;letter-spacing:.34em;clip-path:inset(0 50% 0 50%);opacity:0;transform:translateY(-58px)}
+.gpi-partner i{width:1px;height:1.3em;background:rgba(255,255,255,.5)}
+.gpi-partner-b{color:var(--gpi-red)}
+.grand-prix-intro.is-partner .gpi-partner,.grand-prix-intro.is-title .gpi-partner{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.16,1,.3,1),opacity .3s ease,transform .8s cubic-bezier(.7,0,.2,1)}
+.grand-prix-intro.is-partner .gpi-partner{transform:translateY(0)}
+.grand-prix-intro.is-title .gpi-partner{transform:translateY(-6px)}
+.gpi-event{display:flex;flex-direction:column;align-items:center;margin-top:18px;font:800 clamp(34px,8.2vw,84px)/.95 'Unbounded','Arial Black',sans-serif;letter-spacing:-.06em}
+.gpi-line{display:block;overflow:hidden;padding:0 .06em .04em}
+.gpi-line>span{display:block;transform:translateY(105%)}
+.gpi-event em{font-style:normal;color:var(--gpi-red)}
+.grand-prix-intro.is-title .gpi-line>span{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.grand-prix-intro.is-title .gpi-line:nth-child(2)>span{transition-delay:.12s}
+.gpi-year{margin-top:20px;overflow:hidden}
+.gpi-year span{display:inline-block;padding:7px 14px 7px 18px;border:1px solid rgba(255,255,255,.35);font:600 clamp(14px,2.3vw,20px)/1 'Unbounded',sans-serif;letter-spacing:.42em;transform:translateY(-110%);opacity:0}
+.grand-prix-intro.is-title .gpi-year span{transform:none;opacity:1;transition:transform .7s cubic-bezier(.16,1,.3,1) .36s,opacity .4s ease .36s}
+.grand-prix-intro.is-orbit .gpi-title,.grand-prix-intro.is-zoom .gpi-title,.grand-prix-intro.is-finale .gpi-title{opacity:0;transform:translate(-50%,-50%) scale(1.18);pointer-events:none}
+
+/* Finale — Welcome to the grid! */
+.gpi-intro-copy{position:absolute;z-index:7;left:50%;top:62%;width:min(90vw,460px);transform:translate(-50%,18px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.grand-prix-intro.is-finale .gpi-intro-copy{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.gpi-lockup{display:flex;justify-content:center;will-change:transform}
+.gpi-mark{width:58px;height:auto;fill:var(--gpi-red);filter:drop-shadow(0 0 18px rgba(225,6,0,.45))}
+.gpi-kicker{display:block;color:#fff;font:800 clamp(24px,5vw,40px)/1.1 'Unbounded',sans-serif;letter-spacing:-.05em;text-shadow:0 2px 24px #000}
+.gpi-student-name{color:#fff;font:600 clamp(14px,2.5vw,18px)/1.4 'Titillium Web',sans-serif;letter-spacing:.06em;max-width:100%;overflow-wrap:anywhere}
+.gpi-identity-choice{display:flex;flex-direction:column;align-items:center;margin-top:4px}
 .gpi-choice-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.gpi-choice-btn{min-width:142px;padding:12px 20px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font:700 12px/1.2 'Titillium Web',sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.gpi-choice-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
-.gpi-choice-primary{background:#e10600;border-color:#e10600}
+.gpi-choice-btn{min-width:150px;padding:13px 22px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font:700 12px/1.2 'Titillium Web',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .2s}
+.gpi-choice-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.gpi-choice-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gpi-choice-primary{background:var(--gpi-red);border-color:var(--gpi-red)}
 .gpi-choice-primary:hover{background:#c90000;border-color:#c90000}
 .gpi-identity-choice[hidden],.gpi-student-name[hidden]{display:none!important}
-.grand-prix-intro.is-finale .gpi-globe-stage{opacity:0;transform:translate(-50%,-60%) scale(.78)}
-.grand-prix-intro.is-finale .gpi-intro-copy{opacity:1;transform:translate(-50%,0)}
+
+.gpi-skip{position:absolute;z-index:8;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));padding:8px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.7);font:700 11px/1 'Titillium Web',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:opacity .3s,color .2s}
+.gpi-skip:hover{color:#fff}
+.grand-prix-intro.is-finale .gpi-skip{opacity:0;pointer-events:none}
+
+.gpi-speedlines{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;background:repeating-linear-gradient(172deg,transparent 0 7%,rgba(225,6,0,.32) 7.6% 7.75%,transparent 7.9% 15%);transform:translateX(-35%) skewX(-18deg)}
 .grand-prix-intro.is-racing .gpi-speedlines{animation:gpi-speed .68s ease-in-out both}
 @keyframes gpi-speed{0%{opacity:0;transform:translateX(-35%) skewX(-18deg)}35%{opacity:.9}100%{opacity:0;transform:translateX(35%) skewX(-18deg)}}
 body.gpi-running .brand{visibility:hidden}
 body.gpi-pending .bottom-nav,body.gpi-running .bottom-nav{visibility:hidden!important;pointer-events:none!important}
+
 @media(max-width:600px){
- .gpi-mark{width:68px}.gpi-lockup{gap:11px}.gpi-wordmark{font-size:clamp(14px,4vw,20px);letter-spacing:-.07em}
- .gpi-event-card{top:42%}.gpi-event-kicker{font-size:8px;letter-spacing:.17em}.gpi-event-card strong{font-size:clamp(25px,7vw,38px)}
- .gpi-globe-stage{top:44%;height:390px;width:100vw}.gpi-earth{width:135px}.gpi-orbit-ring{width:250px;height:130px}.gpi-orbit-ring.ring-b{width:330px;height:180px}
- .gpi-orbit-track{width:340px;height:340px}.gpi-course{min-width:46px;height:23px;padding:0 6px;font-size:8px;transform:rotate(var(--a)) translateX(160px) rotate(calc(var(--a)*-1))}
- .gpi-orbit-caption{font-size:8px;bottom:17px}.gpi-intro-copy{top:calc(50% + 110px);gap:10px}.gpi-choice-actions{gap:8px}.gpi-choice-btn{min-width:125px;padding:11px 14px;font-size:11px}
+ .gpi-partner{letter-spacing:.24em;gap:10px}
+ .gpi-label .nm{font-size:9px;letter-spacing:.12em;padding:5px 12px 5px 7px}.gpi-label .no{font-size:8px;padding:0 5px}
+ .gpi-intro-copy{top:64%}.gpi-choice-btn{min-width:130px;padding:12px 16px;font-size:11px}
 }
-@media(max-width:370px){.gpi-earth{width:118px}.gpi-orbit-track{width:300px;height:300px}.gpi-course{transform:rotate(var(--a)) translateX(140px) rotate(calc(var(--a)*-1))}.gpi-intro-copy{top:calc(50% + 100px)}.gpi-choice-btn{min-width:116px}}
 @media(prefers-reduced-motion:reduce){
- .grand-prix-intro{transition:none}.gpi-mark,.gpi-wordmark{animation:none!important;opacity:1;transform:none;clip-path:none}
- .gpi-orbit-track,.gpi-earth:before,.gpi-land{animation:none!important}.gpi-globe-stage{transition:none}
- .grand-prix-intro.is-finale .gpi-globe-stage{opacity:0}.gpi-intro-copy{transition:none}
+ .grand-prix-intro *,.grand-prix-intro{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
-
-/* Full subject labels remain legible as they orbit the globe. */
-.gpi-course{width:108px;max-width:108px;min-width:0;height:auto;min-height:28px;padding:5px 7px;white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:7px;line-height:1.15;letter-spacing:.035em}
-@media(max-width:600px){
- .gpi-course{width:76px;max-width:76px;min-height:27px;padding:4px 5px;font-size:6.5px;line-height:1.1}
-}
-@media(max-width:370px){
- .gpi-course{width:68px;max-width:68px;font-size:6px}
-}
-
-/* Keep previous title cards out of view during the final welcome state. */
-.grand-prix-intro.is-finale .gpi-lockup,
-.grand-prix-intro.is-finale .gpi-event-card{opacity:0;pointer-events:none}
