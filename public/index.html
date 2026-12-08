@@ -13,7 +13,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Unbounded:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=makrab-november-2026-v1">
-<link rel="stylesheet" href="grand-prix-intro.css?v=1">
+<link rel="stylesheet" href="grand-prix-intro.css?v=2">
 
 <!-- SEO -->
 <meta name="description" content="Portal digital Formula 1 ELSE3 untuk memantau perkuliahan, tugas, kehadiran, tim, dokumentasi, dan pencapaian mahasiswa.">
@@ -46,16 +46,31 @@ document.documentElement.setAttribute('data-theme','dark');
   <div class="gpi-speedlines" aria-hidden="true"></div>
   <div class="gpi-lockup" id="grandPrixLockup" aria-hidden="true">
     <svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg>
-    <span class="gpi-wordmark"><span>FORMULA 1</span><b>ELSE3</b></span>
+    <span class="gpi-wordmark"><span>UNPAM</span><b>KOTA SERANG</b></span>
+  </div>
+  <div class="gpi-event-card" id="gpiEventCard" aria-hidden="true">
+    <span class="gpi-event-kicker">UNIVERSITAS PAMULANG · KAMPUS KOTA SERANG</span>
+    <strong>FORMULA 1 <em>ELSE3</em></strong>
+    <span class="gpi-event-year">2026</span>
+  </div>
+  <div class="gpi-globe-stage" id="gpiGlobeStage" aria-hidden="true">
+    <div class="gpi-orbit-ring ring-a"></div><div class="gpi-orbit-ring ring-b"></div>
+    <div class="gpi-earth"><svg class="gpi-land" viewBox="0 0 220 220" aria-hidden="true"><path d="M36 51 55 35l24 5 12 16-8 12-18 2-8 17-15-5-13-15zM91 83l17-9 19 8 8 19-8 15-5 24-13 22-11-9-4-24-12-18zM132 37l20-8 24 10 14 19-8 15-19-4-9 12-17-7-12-18zM151 112l23-9 20 11-2 20-17 14-17-10zM34 139l18-8 15 8-2 17-17 10-14-11z" fill="#78a88b" opacity=".88"/></svg></div>
+    <div class="gpi-orbit-track">
+      <span class="gpi-course c1">KIM</span><span class="gpi-course c2">WRG</span><span class="gpi-course c3">IND</span>
+      <span class="gpi-course c4">ENG</span><span class="gpi-course c5">FIS</span><span class="gpi-course c6">KAL</span>
+      <span class="gpi-course c7">ELE</span><span class="gpi-course c8">ALJ</span><span class="gpi-course c9">PRG</span>
+    </div>
+    <span class="gpi-orbit-caption">OUR ACADEMIC UNIVERSE · 9 COURSES</span>
   </div>
   <div class="gpi-intro-copy">
     <span class="gpi-kicker">Welcome to the grid</span>
     <div class="gpi-student-name" id="gpiStudentName" hidden></div>
     <div class="gpi-identity-choice" id="gpiIdentityChoice" hidden>
-      <span class="gpi-who">Who are you?</span>
+      <span class="gpi-who">Welcome to the grid!</span>
       <div class="gpi-choice-actions">
-        <button type="button" class="gpi-choice-btn" id="gpiGuestBtn">Guest</button>
-        <button type="button" class="gpi-choice-btn gpi-choice-primary" id="gpiStudentBtn">1ELSE3 Student</button>
+        <button type="button" class="gpi-choice-btn" id="gpiGuestBtn">Mode Tamu</button>
+        <button type="button" class="gpi-choice-btn gpi-choice-primary" id="gpiStudentBtn">Mode Mahasiswa</button>
       </div>
     </div>
   </div>
@@ -156,7 +171,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <script src="/file-utils.js"></script>
 <script src="/greeting-utils.js"></script>
 <script src="/activity-model.js"></script>
-<script src="grand-prix-intro.js?v=1"></script>
+<script src="grand-prix-intro.js?v=2"></script>
 <script src="app.js?v=room-online-attendance-admin-ui-v1"></script>
 <script src="/grade-recap.js?v=1"></script>
 <script src="/activity-recap.js?v=2"></script>
