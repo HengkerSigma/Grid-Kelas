@@ -1165,7 +1165,8 @@ const server = http.createServer(async (req, res) => {
     try { const currentSession = await getSession(req); maintenanceAdmin = !!(currentSession && currentSession.admin); }
     catch (e) { maintenanceAdmin = false; }
   }
-  if (MAINTENANCE_MODE && pathname !== '/maintenance.html' && !maintenanceApiAllowed && !maintenanceAdmin) {
+  const maintenancePageAllowed = pathname === '/' || pathname === '/index.html' || !!STATIC[pathname];
+  if (MAINTENANCE_MODE && !maintenancePageAllowed && !maintenanceApiAllowed && !maintenanceAdmin) {
     const maintenance = fs.readFileSync(path.join(ROOT, 'public/maintenance.html'));
     res.writeHead(503, {
       'Content-Type': 'text/html; charset=utf-8',
@@ -1746,7 +1747,7 @@ const server = http.createServer(async (req, res) => {
         const nonce = crypto.randomBytes(18).toString('base64');
         body = Buffer.from(buf.toString('utf8').replace(
           '<script nonce="__CSP_NONCE__">',
-          '<script nonce="' + nonce + '">'
+          '<script nonce="' + nonce + '">\\nwindow.GRID_KELAS_MAINTENANCE = ' + (MAINTENANCE_MODE ? 'true' : 'false') + ';'
         ), 'utf8');
         h['Content-Security-Policy'] = CSP.replace(
           "script-src 'self'",
