@@ -225,7 +225,7 @@
   var subPanel=document.getElementById('gpiStudentSub'),subKnown=document.getElementById('gpiSubKnown'),subNew=document.getElementById('gpiSubNew'),subWait=document.getElementById('gpiSubWait');
   var continueBtn=document.getElementById('gpiContinueBtn'),continueName=document.getElementById('gpiContinueName'),switchBtn=document.getElementById('gpiSwitchBtn'),loginBtn=document.getElementById('gpiLoginBtn');
   var soundBtn=document.getElementById('gpiSound'),soundText=document.getElementById('gpiSoundText');
-  var authKnown=false,authenticated=false,maintenanceAdmin=false,maintenanceMode=!!window.GRID_KELAS_MAINTENANCE,authName='',exiting=false,sequenceComplete=false,entering=false,switching=false;
+  var authKnown=false,authenticated=false,maintenanceAdmin=!!window.GRID_KELAS_MAINTENANCE_ADMIN,maintenanceMode=!!window.GRID_KELAS_MAINTENANCE,authName='',exiting=false,sequenceComplete=false,entering=false,switching=false;
   var t0=0,raf=0;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setStage(ms){
@@ -325,7 +325,7 @@
     if(authKnown)return;authKnown=true;
     var detail=event&&event.detail||{};
     authenticated=!!detail.no;
-    maintenanceAdmin=!!detail.admin;
+    maintenanceAdmin=maintenanceAdmin||!!detail.admin;
     authName=detail.name||'Mahasiswa';
     renderSub();
   });
