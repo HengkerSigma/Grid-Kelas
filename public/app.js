@@ -3702,7 +3702,7 @@ setInterval(()=>{const s=today()+'|'+courseList().filter(c=>inSession(c)).map(c=
   db.collection('greetings').onSnapshot(snap=>{const next={};snap.docs.forEach(x=>{const g=x.data();next[x.id]=g;if(!greetingSeenIds.has(x.id)){greetingSeenIds.add(x.id);receiveGreeting(x.id,g);}});S.gs=next;refreshAll();},()=>{});
   db.collection('birthdayGreetings').onSnapshot(snap=>{birthdayInboxMessages=snap.docs.map(x=>Object.assign({id:x.id},x.data())).filter(g=>Date.now()-Number(g.createdAt||0)<=86400000).sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));refreshAll();},()=>{});
   if(AUTH){
-    AUTH.me().then(m=>{ME=m&&m.no||null;window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();if(ME){startPresence();loadSektor();refreshAll();afterIntro(startGridClassTour,400);}else refreshAll();});
+    AUTH.me().then(m=>{ME=m&&m.no||null;window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,admin:!!(m&&m.admin),name:ME?nameOf(ME):''}}));notifyIntroIdentity();if(ME){startPresence();loadSektor();refreshAll();afterIntro(startGridClassTour,400);}else refreshAll();});
   }else if(uid){
     db.doc('data/users/'+uid+'/profil').onSnapshot(s=>{
       const x=s.data();ME=x&&Number.isInteger(x.absen)?x.absen:null;if(ME)startPresence();refreshAll();if(ME)afterIntro(startGridClassTour,400);
