@@ -347,7 +347,7 @@
     if(switching)return;SFX.play('click');switching=true;renderSub();
     window.dispatchEvent(new Event('gpi-switch-account'));
   });
-  if(guestBtn)guestBtn.addEventListener('click',function(){if(maintenanceMode&&!maintenanceAdmin){SFX.play('click');finish();return;}enterAsGuest();});
+  if(guestBtn)guestBtn.addEventListener('click',enterAsGuest);
   if(skipBtn)skipBtn.addEventListener('click',function(){SFX.play('click');skip();});
 
   /* Sound toggle: browsers block audio until the visitor interacts, so the button doubles as "enable sound". */
