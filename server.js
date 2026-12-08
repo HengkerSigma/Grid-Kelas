@@ -28,10 +28,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
-/* TEMPORARY TESTING: maintenance bypass is enabled so non-admin visitors
- * can test the public landing and loading flow. Restore the env-driven
- * maintenance flag after testing. */
-const MAINTENANCE_MODE = false;
+/* Global maintenance mode is ON by default. Set MAINTENANCE_MODE=0 in Vercel
+ * environment variables and redeploy to restore normal access. */
+const MAINTENANCE_MODE = process.env.MAINTENANCE_MODE !== '0';
 const ROOT = __dirname;
 const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 const DEFAULT_PW = process.env.DEFAULT_PASSWORD || '12345678';
@@ -1166,7 +1165,8 @@ const server = http.createServer(async (req, res) => {
     try { const currentSession = await getSession(req); maintenanceAdmin = !!(currentSession && currentSession.admin); }
     catch (e) { maintenanceAdmin = false; }
   }
-  if (MAINTENANCE_MODE && pathname !== '/maintenance.html' && !maintenanceApiAllowed && !maintenanceAdmin) {
+  const maintenancePageAllowed = pathname === '/' || pathname === '/index.html' || !!STATIC[pathname];
+  if (MAINTENANCE_MODE && !maintenancePageAllowed && !maintenanceApiAllowed && !maintenanceAdmin) {
     const maintenance = fs.readFileSync(path.join(ROOT, 'public/maintenance.html'));
     res.writeHead(503, {
       'Content-Type': 'text/html; charset=utf-8',
@@ -1747,7 +1747,7 @@ const server = http.createServer(async (req, res) => {
         const nonce = crypto.randomBytes(18).toString('base64');
         body = Buffer.from(buf.toString('utf8').replace(
           '<script nonce="__CSP_NONCE__">',
-          '<script nonce="' + nonce + '">'
+          '<script nonce="' + nonce + '">\nwindow.GRID_KELAS_MAINTENANCE = ' + (MAINTENANCE_MODE ? 'true' : 'false') + ';window.GRID_KELAS_MAINTENANCE_ADMIN = ' + (maintenanceAdmin ? 'true' : 'false') + ';'
         ), 'utf8');
         h['Content-Security-Policy'] = CSP.replace(
           "script-src 'self'",

@@ -225,7 +225,7 @@
   var subPanel=document.getElementById('gpiStudentSub'),subKnown=document.getElementById('gpiSubKnown'),subNew=document.getElementById('gpiSubNew'),subWait=document.getElementById('gpiSubWait');
   var continueBtn=document.getElementById('gpiContinueBtn'),continueName=document.getElementById('gpiContinueName'),switchBtn=document.getElementById('gpiSwitchBtn'),loginBtn=document.getElementById('gpiLoginBtn');
   var soundBtn=document.getElementById('gpiSound'),soundText=document.getElementById('gpiSoundText');
-  var authKnown=false,authenticated=false,authName='',exiting=false,sequenceComplete=false,entering=false,switching=false;
+  var authKnown=false,authenticated=false,maintenanceAdmin=!!window.GRID_KELAS_MAINTENANCE_ADMIN,maintenanceMode=!!window.GRID_KELAS_MAINTENANCE,authName='',exiting=false,sequenceComplete=false,entering=false,switching=false;
   var t0=0,raf=0;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setStage(ms){
@@ -284,8 +284,9 @@
     SFX.fadeOut(.7);
     document.body.classList.remove('gpi-running','gpi-pending');
     overlay.classList.add('is-leaving');
-    window.dispatchEvent(new CustomEvent('gpi-done',{detail:{authenticated:authenticated}}));
+    window.dispatchEvent(new CustomEvent('gpi-done',{detail:{authenticated:authenticated,admin:maintenanceAdmin}}));
     window.setTimeout(function(){overlay.remove();},650);
+    if(maintenanceMode&&!maintenanceAdmin)window.setTimeout(function(){window.location.replace('/maintenance.html');},700);
   }
   function enterAsStudent(){
     if(!sequenceComplete||!authenticated||exiting||entering)return;
@@ -317,12 +318,14 @@
     overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Masuk ke Grid Kelas');
     renderSub();
     window.setTimeout(function(){if(!authKnown){authKnown=true;renderSub();}},5000);
+    if(maintenanceMode&&!maintenanceAdmin)window.setTimeout(function(){if(!exiting)finish();},1800);
   }
   function onResize(){resize();if(!exiting&&!overlay.classList.contains('is-track'))draw(performance.now()-t0);}
   window.addEventListener('gpi-auth-ready',function(event){
     if(authKnown)return;authKnown=true;
     var detail=event&&event.detail||{};
     authenticated=!!detail.no;
+    maintenanceAdmin=maintenanceAdmin||!!detail.admin;
     authName=detail.name||'Mahasiswa';
     renderSub();
   });
