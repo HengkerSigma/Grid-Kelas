@@ -142,3 +142,29 @@ body.gpi-pending .bottom-nav,body.gpi-running .bottom-nav{visibility:hidden!impo
 @media(prefers-reduced-motion:reduce){
  .grand-prix-intro *,.grand-prix-intro{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* v5 — login section: student sub-options, plain guest row, sound toggle */
+#gpiStudentBtn i{transition:transform .25s ease}
+#gpiStudentBtn[aria-expanded="true"] i{transform:translateY(-50%) rotate(90deg)}
+#gpiStudentBtn[aria-expanded="true"]{background:rgba(225,6,0,.1)}
+.gpi-sub{display:flex;flex-direction:column;gap:8px;padding:4px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(225,6,0,.06);animation:gpi-sub-in .35s cubic-bezier(.16,1,.3,1)}
+@keyframes gpi-sub-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.gpi-sub-known,.gpi-sub-new{display:flex;flex-direction:column;gap:8px}
+.gpi-sub-btn{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:700 13px/1.3 'Titillium Web',sans-serif;letter-spacing:.04em;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);transition:background .2s,border-color .2s}
+.gpi-sub-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+.gpi-sub-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gpi-sub-btn b{font-weight:700;color:#fff}
+.gpi-sub-primary{background:var(--gpi-red);border-color:var(--gpi-red)}
+.gpi-sub-primary:hover{background:#c90000;border-color:#c90000}
+.gpi-sub-wait{color:rgba(255,255,255,.55);font:600 12px/1.3 'Titillium Web',sans-serif;letter-spacing:.08em;padding:6px 0}
+.gpi-sub[hidden],.gpi-sub-known[hidden],.gpi-sub-new[hidden],.gpi-sub-wait[hidden]{display:none!important}
+.gpi-row-plain:hover{background:rgba(255,255,255,.06)}
+.gpi-sound{position:absolute;z-index:8;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.75);font:700 11px/1 'Titillium Web',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
+.gpi-sound:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+.gpi-sound svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gpi-sound svg path:first-child{fill:currentColor;stroke:none}
+.gpi-sound .off{display:none}
+.gpi-sound[aria-pressed="false"] .on{display:none}
+.gpi-sound[aria-pressed="false"] .off{display:inline}
+.gpi-sound.is-blocked{color:#fff;border-color:var(--gpi-red);animation:gpi-sound-nudge 1.6s ease-in-out infinite}
+@keyframes gpi-sound-nudge{0%,100%{box-shadow:0 0 0 0 rgba(225,6,0,.5)}50%{box-shadow:0 0 0 7px rgba(225,6,0,0)}}
