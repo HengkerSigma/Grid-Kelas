@@ -73,6 +73,21 @@ const PRESENCE_SESSION_ID=makePresenceSessionId();
 const dlg=$('dlg'),box=$('dbox');
 let studentPreviewMode=false;
 window.addEventListener('gpi-student-login',()=>openLogin(null,true));
+/* Opening sequence login section hooks (grand-prix-intro.js). */
+async function signOutQuietly(){
+  if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null;}
+  if(ME&&db){try{await writePresence(false);}catch(e){}}
+  if(AUTH){try{await AUTH.logout();}catch(e){}}
+  else{try{localStorage.removeItem('gk_me');}catch(e){}}
+  ME=null;SK=null;refreshAll();
+}
+window.addEventListener('gpi-guest-enter',async()=>{if(ME)await signOutQuietly();window.dispatchEvent(new Event('gpi-guest-ready'));});
+window.addEventListener('gpi-switch-account',async()=>{await signOutQuietly();window.dispatchEvent(new Event('gpi-signed-out'));openLogin(null,true);});
+/* Run fn once the opening sequence has closed (or right away when there is none). */
+function afterIntro(fn,delay){
+  if(!document.getElementById('grandPrixIntro')){setTimeout(fn,delay||0);return;}
+  window.addEventListener('gpi-done',()=>setTimeout(fn,(delay||0)+650),{once:true});
+}
 const hasAdminRole=no=>!!(S.ak[PAD(no)]&&S.ak[PAD(no)].admin===true);
 const isMainAdmin=()=>Number(ME)===4;
 const isAd=no=>(Number(no)===4||hasAdminRole(no))&&!(studentPreviewMode&&Number(no)===4);
@@ -2590,7 +2605,7 @@ async function loginGo(){
   if(AUTH){
     try{
       const r=await AUTH.login(D.no,nim,pw);
-      fails=0;ME=r.no;loadSektor();dlg.close();setView('beranda',true);toast('Selamat datang, '+nameOf(r.no));refreshAll();window.dispatchEvent(new CustomEvent('gpi-authenticated',{detail:{no:ME,name:nameOf(ME)}}));setTimeout(startGridClassTour,650);
+      fails=0;ME=r.no;loadSektor();dlg.close();setView('beranda',true);toast('Selamat datang, '+nameOf(r.no));refreshAll();window.dispatchEvent(new CustomEvent('gpi-authenticated',{detail:{no:ME,name:nameOf(ME)}}));afterIntro(startGridClassTour,300);
     }catch(e){
       if(D){D.err=(e&&e.message)||'Tidak bisa masuk. Coba lagi.';renderDialog(true);const el=$('lg-pw');if(el)el.focus();}
     }
@@ -3673,7 +3688,7 @@ setInterval(()=>{const s=today()+'|'+courseList().filter(c=>inSession(c)).map(c=
   if(!db){
     dbState='none';
     try{const v=localStorage.getItem('gk_me');ME=v?(parseInt(v,10)||null):null;}catch(e){}
-    window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();refreshAll();if(ME)setTimeout(startGridClassTour,1100);return;
+    window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();refreshAll();if(ME)afterIntro(startGridClassTour,400);return;
   }
   dbState='ok';
   const onErr=err=>{console.error(err);dbState='err';refreshAll();};
@@ -3687,10 +3702,10 @@ setInterval(()=>{const s=today()+'|'+courseList().filter(c=>inSession(c)).map(c=
   db.collection('greetings').onSnapshot(snap=>{const next={};snap.docs.forEach(x=>{const g=x.data();next[x.id]=g;if(!greetingSeenIds.has(x.id)){greetingSeenIds.add(x.id);receiveGreeting(x.id,g);}});S.gs=next;refreshAll();},()=>{});
   db.collection('birthdayGreetings').onSnapshot(snap=>{birthdayInboxMessages=snap.docs.map(x=>Object.assign({id:x.id},x.data())).filter(g=>Date.now()-Number(g.createdAt||0)<=86400000).sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));refreshAll();},()=>{});
   if(AUTH){
-    AUTH.me().then(m=>{ME=m&&m.no||null;window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();if(ME){startPresence();loadSektor();refreshAll();setTimeout(startGridClassTour,1100);}else refreshAll();});
+    AUTH.me().then(m=>{ME=m&&m.no||null;window.dispatchEvent(new CustomEvent('gpi-auth-ready',{detail:{no:ME,name:ME?nameOf(ME):''}}));notifyIntroIdentity();if(ME){startPresence();loadSektor();refreshAll();afterIntro(startGridClassTour,400);}else refreshAll();});
   }else if(uid){
     db.doc('data/users/'+uid+'/profil').onSnapshot(s=>{
-      const x=s.data();ME=x&&Number.isInteger(x.absen)?x.absen:null;if(ME)startPresence();refreshAll();if(ME)setTimeout(startGridClassTour,1100);
+      const x=s.data();ME=x&&Number.isInteger(x.absen)?x.absen:null;if(ME)startPresence();refreshAll();if(ME)afterIntro(startGridClassTour,400);
     },()=>{});
   }else{
     try{const v=localStorage.getItem('gk_me');ME=v?(parseInt(v,10)||null):null;}catch(e){}

@@ -13,7 +13,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Unbounded:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=makrab-november-2026-v1">
-<link rel="stylesheet" href="grand-prix-intro.css?v=4">
+<link rel="stylesheet" href="grand-prix-intro.css?v=5">
 
 <!-- SEO -->
 <meta name="description" content="Portal digital Formula 1 ELSE3 untuk memantau perkuliahan, tugas, kehadiran, tim, dokumentasi, dan pencapaian mahasiswa.">
@@ -79,9 +79,8 @@ document.documentElement.setAttribute('data-theme','dark');
       <circle class="gpi-car" id="gpiCar" r="7" cx="656" cy="270"/>
     </svg>
   </div>
-  <div class="gpi-intro-copy">
+  <div class="gpi-intro-copy" id="gpiLoginSection" aria-label="Masuk ke Grid Kelas">
     <div class="gpi-finale-head">
-      <span class="gpi-finale-kicker">WALANTAKA · KOTA SERANG · BANTEN</span>
       <span class="gpi-kicker">Welcome to the grid!</span>
     </div>
     <div class="gpi-round-card">
@@ -89,14 +88,24 @@ document.documentElement.setAttribute('data-theme','dark');
         <span class="gpi-lockup" id="grandPrixLockup" aria-hidden="true"><svg class="gpi-mark" viewBox="0 0 64 30"><path d="M14 0H64L59 9H9Z"/><path d="M8 11H52L47 20H3Z"/><path d="M0 22H28L24 30H0Z"/></svg></span>
         <b>FORMULA 1 <em>ELSE3</em></b>
       </div>
-      <div class="gpi-student-name" id="gpiStudentName" hidden></div>
-      <div class="gpi-identity-choice" id="gpiIdentityChoice" hidden>
-        <button type="button" class="gpi-row gpi-row-btn" id="gpiStudentBtn"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Mahasiswa</span><i aria-hidden="true">&#8250;</i></button>
-        <button type="button" class="gpi-row gpi-row-btn" id="gpiGuestBtn"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Tamu</span><i aria-hidden="true">&#8250;</i></button>
+      <div class="gpi-identity-choice" id="gpiIdentityChoice">
+        <button type="button" class="gpi-row gpi-row-btn" id="gpiStudentBtn" aria-expanded="false" aria-controls="gpiStudentSub"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Mahasiswa</span><i aria-hidden="true">&#8250;</i></button>
+        <div class="gpi-sub" id="gpiStudentSub" hidden>
+          <div class="gpi-sub-known" id="gpiSubKnown" hidden>
+            <button type="button" class="gpi-sub-btn gpi-sub-primary" id="gpiContinueBtn">Lanjutkan sebagai <b id="gpiContinueName"></b></button>
+            <button type="button" class="gpi-sub-btn" id="gpiSwitchBtn">Keluar dan ganti akun</button>
+          </div>
+          <div class="gpi-sub-new" id="gpiSubNew" hidden>
+            <button type="button" class="gpi-sub-btn gpi-sub-primary" id="gpiLoginBtn">Lanjutkan dengan Akun Terdaftar</button>
+          </div>
+          <div class="gpi-sub-wait" id="gpiSubWait">Memeriksa sesi…</div>
+        </div>
+        <button type="button" class="gpi-row gpi-row-btn gpi-row-plain" id="gpiGuestBtn"><span class="gpi-row-l">Masuk sebagai</span><span class="gpi-row-v">Tamu</span></button>
       </div>
       <div class="gpi-row gpi-row-credit"><span class="gpi-row-l">Dibuat oleh :</span><span class="gpi-row-v">Adriant Satryo Widodo</span></div>
     </div>
   </div>
+  <button type="button" class="gpi-sound" id="gpiSound" aria-pressed="true" aria-label="Suara intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg><span id="gpiSoundText">Suara</span></button>
   <button type="button" class="gpi-skip" id="gpiSkip">Lewati &#8250;</button>
 </div>
 <header class="top" id="top">
@@ -195,7 +204,7 @@ document.documentElement.setAttribute('data-theme','dark');
 <script src="/file-utils.js"></script>
 <script src="/greeting-utils.js"></script>
 <script src="/activity-model.js"></script>
-<script src="grand-prix-intro.js?v=4"></script>
+<script src="grand-prix-intro.js?v=5"></script>
 <script src="app.js?v=room-online-attendance-admin-ui-v1"></script>
 <script src="/grade-recap.js?v=1"></script>
 <script src="/activity-recap.js?v=2"></script>
