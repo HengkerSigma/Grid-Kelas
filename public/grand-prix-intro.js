@@ -318,7 +318,6 @@
     overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Masuk ke Grid Kelas');
     renderSub();
     window.setTimeout(function(){if(!authKnown){authKnown=true;renderSub();}},5000);
-    if(maintenanceMode&&!maintenanceAdmin)window.setTimeout(function(){if(!exiting)finish();},1800);
   }
   function onResize(){resize();if(!exiting&&!overlay.classList.contains('is-track'))draw(performance.now()-t0);}
   window.addEventListener('gpi-auth-ready',function(event){
@@ -341,14 +340,14 @@
     if(sequenceComplete)enterAsStudent();
   });
   window.addEventListener('gpi-signed-out',function(){authKnown=true;authenticated=false;switching=false;authName='';renderSub();});
-  if(studentBtn)studentBtn.addEventListener('click',function(){SFX.play('click');toggleSub();});
+  if(studentBtn)studentBtn.addEventListener('click',function(){SFX.play('click');if(maintenanceMode&&!maintenanceAdmin){finish();return;}toggleSub();});
   if(continueBtn)continueBtn.addEventListener('click',function(){SFX.play('click');enterAsStudent();});
   if(loginBtn)loginBtn.addEventListener('click',function(){SFX.play('click');window.dispatchEvent(new Event('gpi-student-login'));});
   if(switchBtn)switchBtn.addEventListener('click',function(){
     if(switching)return;SFX.play('click');switching=true;renderSub();
     window.dispatchEvent(new Event('gpi-switch-account'));
   });
-  if(guestBtn)guestBtn.addEventListener('click',enterAsGuest);
+  if(guestBtn)guestBtn.addEventListener('click',function(){if(maintenanceMode&&!maintenanceAdmin){SFX.play('click');finish();return;}enterAsGuest();});
   if(skipBtn)skipBtn.addEventListener('click',function(){SFX.play('click');skip();});
 
   /* Sound toggle: browsers block audio until the visitor interacts, so the button doubles as "enable sound". */
