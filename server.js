@@ -68,7 +68,8 @@ const STATIC = {
   '/grade-recap.js': ['public/grade-recap.js', 'text/javascript; charset=utf-8'],
   '/activity-recap.js': ['public/activity-recap.js', 'text/javascript; charset=utf-8'],
   '/og-image-v2-32.png': ['public/og-image-v2-32.png', 'image/png'],
-  '/maintenance.html': ['public/maintenance.html', 'text/html; charset=utf-8']
+  '/maintenance.html': ['public/maintenance.html', 'text/html; charset=utf-8'],
+  '/adaptive-experience-preview.html': ['public/adaptive-experience-preview.html', 'text/html; charset=utf-8']
 };
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: " + SUPA_ORIGIN + "; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + SUPA_ORIGIN + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 
