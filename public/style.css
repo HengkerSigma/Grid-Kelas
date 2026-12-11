@@ -1925,3 +1925,20 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
   .gk-tour-help{top:12px!important;right:12px!important;bottom:auto!important;width:42px;height:42px}
   #modePreviewBtn.mode-preview{top:12px;right:64px;width:42px;height:42px;min-width:42px}
 }
+
+
+/* Light theme: Grand Prix and History course headings need the same contrast as other page tabs. */
+:root[data-theme="light"] .course-subtab{
+  color:#20202b;
+  text-shadow:none;
+}
+:root[data-theme="light"] .course-subtab:hover{
+  color:#a3130e;
+}
+:root[data-theme="light"] .course-subtab[aria-selected="true"]{
+  color:#99120d;
+  border-bottom-color:#c51b16;
+}
+:root[data-theme="light"] .course-subtab-sep{
+  color:#666779;
+}
